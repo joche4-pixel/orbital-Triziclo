@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
@@ -7,11 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Orbital Triziclo TNT Calculator</title>
-<link rel="icon" type="image/jpeg" href="tung.png">  
+<link rel="icon" type="image/jpeg" href="TNT.jpg">
+
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -100,13 +98,9 @@ button {
     margin: 5px 0 20px;
 }
 
-button:hover {
-    filter: brightness(1.1);
-}
+button:hover { filter: brightness(1.1); }
 
-.result {
-    display: none;
-}
+.result { display: none; }
 
 .result-row {
     display: flex;
@@ -116,22 +110,21 @@ button:hover {
     border-bottom: 1px solid #30394f;
 }
 
-.result-row:last-child {
-    border-bottom: none;
-}
+.result-row:last-child { border-bottom: none; }
 
 .result-value {
     font-weight: bold;
     text-align: right;
+    overflow-wrap: anywhere;
 }
 
 .charge-number {
-    font-size: 27px;
+    font-size: 25px;
     color: #ffad42;
 }
 
 .total {
-    font-size: 32px;
+    font-size: 30px;
     color: #65e69a;
     text-align: center;
     margin: 15px 0;
@@ -152,6 +145,16 @@ button:hover {
     margin-top: 15px;
 }
 
+.success {
+    color: #8df0b1;
+    background: #183326;
+    padding: 12px;
+    border-radius: 7px;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 15px;
+}
+
 .footer {
     text-align: center;
     color: #687187;
@@ -160,88 +163,78 @@ button:hover {
 }
 
 @media (max-width: 450px) {
-    .coordinates {
-        gap: 7px;
-    }
-
-    input {
-        padding: 10px 6px;
-    }
+    .coordinates { gap: 7px; }
+    input { padding: 10px 6px; }
+    .panel { padding: 15px; }
 }
 </style>
-
 </head>
 
 <body>
-    <body>
-   
-
-</div>
-
-</body>
 
 <div class="container">
 
     <h1>🚀 Orbital Triziclo TNT Calculator</h1>
 
     <p class="subtitle">
-        Calcula a potência do teu canhão orbital!
+        Calculadora experimental de Motion e alcance orbital
     </p>
 
     <img
         src="Triziclo_jum.png"
-        alt="A minha skin de Minecraft"
+        alt="Skin de Minecraft"
         class="skin"
     >
 
     <div class="panel">
+        <h2>⚙️ Configuração do canhão</h2>
 
+        <label for="hoppers">Número de tolvas</label>
+        <input type="number" id="hoppers"
+               min="1" step="1" value="7">
+
+        <p style="color:#aab0c0;font-size:12px;line-height:1.5">
+            O cálculo utiliza as medições experimentais de
+            1, 2, 3, 5 e 7 tolvas.
+        </p>
+    </div>
+
+    <div class="panel">
         <h2>📍 Posição do canhão</h2>
 
         <div class="coordinates">
-
             <div>
                 <label for="cannonX">X</label>
                 <input type="number" id="cannonX" value="0">
             </div>
-
             <div>
                 <label for="cannonY">Y</label>
                 <input type="number" id="cannonY" value="-51">
             </div>
-
             <div>
                 <label for="cannonZ">Z</label>
                 <input type="number" id="cannonZ" value="128">
             </div>
-
         </div>
-
     </div>
 
     <div class="panel">
-
         <h2>🎯 Coordenadas do alvo</h2>
 
         <div class="coordinates">
-
             <div>
                 <label for="targetX">X</label>
-                <input type="number" id="targetX" value="500">
+                <input type="number" id="targetX" value="0">
             </div>
-
             <div>
                 <label for="targetY">Y</label>
                 <input type="number" id="targetY" value="-60">
             </div>
-
             <div>
                 <label for="targetZ">Z</label>
-                <input type="number" id="targetZ" value="500">
+                <input type="number" id="targetZ" value="1000">
             </div>
-
         </div>
-
     </div>
 
     <button onclick="calculate()">
@@ -272,43 +265,78 @@ button:hover {
             <span class="result-value" id="directionZ">-</span>
         </div>
 
-        <br>
-
-        <div class="result-row">
-            <span>Wind Charges em X:</span>
-            <span class="result-value charge-number" id="chargesX">0</span>
-        </div>
-
-        <div class="result-row">
-            <span>Wind Charges em Z:</span>
-            <span class="result-value charge-number" id="chargesZ">0</span>
-        </div>
-
-        <h2 style="text-align:center; margin-top:25px;">
-            Total de Wind Charges
+        <h2 style="margin-top:25px">
+            🌀 Motion estimado
         </h2>
 
-        <div class="total" id="total">0</div>
+        <div class="result-row">
+            <span>Motion X:</span>
+            <span class="result-value" id="motionX">Não calibrado</span>
+        </div>
 
-        <p class="stacks" id="stacks">
-            0 stacks
+        <div class="result-row">
+            <span>Motion Y:</span>
+            <span class="result-value charge-number" id="motionY">0</span>
+        </div>
+
+        <div class="result-row">
+            <span>Motion Z:</span>
+            <span class="result-value charge-number" id="motionZ">0</span>
+        </div>
+
+        <h2 style="text-align:center;margin-top:25px">
+            📏 Alcance experimental
+        </h2>
+
+        <div class="total" id="range">Não disponível</div>
+
+        <p class="stacks" id="rangeInfo">
+            Sem medição correspondente.
         </p>
 
         <div class="warning" id="warning">
-            Estimativa baseada em testes experimentais.
+            Estimativa experimental. O Motion não equivale
+            necessariamente à distância final percorrida.
         </div>
+
+        <div class="success" id="success" style="display:none"></div>
 
     </div>
 
     <div class="footer">
-        Sistema Orbital Triziclo Cannon
+        Sistema Orbital Triziclo Cannon · Experimental
     </div>
 
 </div>
 
 <script>
 
+// COEFICIENTES EXPERIMENTAIS
+// Estimativa linear baseada nas medições de Motion.
+
+const MOTION_Z_PER_HOPPER = 216.15;
+const MOTION_Y_PER_HOPPER = -54.11;
+
+// Alcances finais observados.
+// Distância calculada a partir de Z inicial = 128.5.
+
+const measuredRanges = {
+    3: 431.670,
+    5: 647.876,
+    7: 18047.243
+};
+
+function formatNumber(value) {
+    return value.toLocaleString("pt-PT", {
+        maximumFractionDigits: 3
+    });
+}
+
 function calculate() {
+
+    const hoppers = Number(
+        document.getElementById("hoppers").value
+    );
 
     const cx = Number(document.getElementById("cannonX").value);
     const cy = Number(document.getElementById("cannonY").value);
@@ -318,10 +346,12 @@ function calculate() {
     const ty = Number(document.getElementById("targetY").value);
     const tz = Number(document.getElementById("targetZ").value);
 
-    const inputs = [cx, cy, cz, tx, ty, tz];
+    const inputs = [hoppers, cx, cy, cz, tx, ty, tz];
 
-    if (!inputs.every(Number.isFinite)) {
-        alert("Introduz coordenadas válidas.");
+    if (!inputs.every(Number.isFinite) ||
+        !Number.isInteger(hoppers) || hoppers < 1) {
+
+        alert("Introduz valores válidos. O número de tolvas deve ser um inteiro positivo.");
         return;
     }
 
@@ -331,83 +361,113 @@ function calculate() {
     const dy = ty - cy;
     const dz = tz - cz;
 
-    // Distância horizontal
-
     const distance = Math.hypot(dx, dz);
 
-    // CALIBRAÇÃO EXPERIMENTAL
-    // Referência: canhão (0, -51, 128)
-    // Alvo: (500, -60, 500)
-    // Resultado: 50 cargas X e 36 cargas Z
+    // MOTION ESTIMADO
 
-    const referenceX = 500;
-    const referenceZ = 372;
+    const motionY = MOTION_Y_PER_HOPPER * hoppers;
 
-    const referenceChargesX = 50;
-    const referenceChargesZ = 36;
+    const motionZ =
+        MOTION_Z_PER_HOPPER * hoppers *
+        (dz < 0 ? -1 : 1);
 
-    // Cálculo independente de cada eixo
-
-    const chargesX = dx === 0 ? 0 : Math.ceil(
-        referenceChargesX * Math.abs(dx) / referenceX
-    );
-
-    const chargesZ = dz === 0 ? 0 : Math.ceil(
-        referenceChargesZ * Math.abs(dz) / referenceZ
-    );
-
-    // Total
-
-    const totalCharges = chargesX + chargesZ;
-
-    // Distância
+    // Direções
 
     document.getElementById("distance").textContent =
-        distance.toFixed(2) + " blocos";
-
-    // Diferença de altura
+        formatNumber(distance) + " blocos";
 
     document.getElementById("vertical").textContent =
-        (dy > 0 ? "+" : "") + dy + " blocos";
-
-    // Direção X
+        (dy > 0 ? "+" : "") + formatNumber(dy) + " blocos";
 
     document.getElementById("directionX").textContent =
         dx > 0 ? "X positivo →" :
         dx < 0 ? "← X negativo" :
         "Sem deslocamento em X";
 
-    // Direção Z
-
     document.getElementById("directionZ").textContent =
         dz > 0 ? "Z positivo ↓" :
         dz < 0 ? "↑ Z negativo" :
         "Sem deslocamento em Z";
 
-    // Cargas X
+    // Motion
 
-    document.getElementById("chargesX").textContent =
-        chargesX.toLocaleString("pt-PT");
+    document.getElementById("motionX").textContent =
+        "Não calibrado";
 
-    // Cargas Z
+    document.getElementById("motionY").textContent =
+        formatNumber(motionY);
 
-    document.getElementById("chargesZ").textContent =
-        chargesZ.toLocaleString("pt-PT");
+    document.getElementById("motionZ").textContent =
+        formatNumber(motionZ);
 
-    // Total de cargas
+    // Alcance medido
 
-    document.getElementById("total").textContent =
-        totalCharges.toLocaleString("pt-PT");
+    const range = measuredRanges[hoppers];
 
-    // Stacks
+    if (range !== undefined) {
 
-    document.getElementById("stacks").textContent =
-        "Equivalente a " +
-        (totalCharges / 64).toFixed(2).replace(".", ",") +
-        " stacks de Wind Charges.";
+        document.getElementById("range").textContent =
+            formatNumber(range) + " blocos";
 
-    // Aviso experimental
+        document.getElementById("rangeInfo").textContent =
+            "Alcance observado numa experiência com " +
+            hoppers + " tolvas.";
 
+    } else {
+
+        document.getElementById("range").textContent =
+            "Sem medição";
+
+        document.getElementById("rangeInfo").textContent =
+            "Ainda não temos um alcance final medido para " +
+            hoppers + " tolvas.";
+    }
+
+    // Avisos
+
+    const warnings = [];
+
+    if (dx !== 0) {
+        warnings.push(
+            "O eixo X ainda não está calibrado. " +
+            "Não é possível garantir um disparo para esse deslocamento."
+        );
+    }
+
+    if (dz === 0) {
+        warnings.push(
+            "O alvo não apresenta deslocamento em Z."
+        );
+    }
+
+    if (dy !== 0) {
+        warnings.push(
+            "A diferença de altura não está incluída na fórmula de alcance."
+        );
+    }
+
+    warnings.push(
+        "O Motion estimado não permite prever sozinho a posição final. " +
+        "O resultado depende também da ativação dos chunks e das colisões."
+    );
+
+    document.getElementById("warning").textContent =
+        warnings.join(" ");
+
+    // Referência para medições conhecidas
+
+    const success = document.getElementById("success");
+
+    if (hoppers === 7) {
+        success.style.display = "block";
+        success.textContent =
+            "Configuração de referência: 7 tolvas. " +
+            "Foi observada uma distância de aproximadamente " +
+            "18.047 blocos nesta experiência.";
+    } else {
+        success.style.display = "none";
+        success.textContent = "";
+    }
 
     document.getElementById("result").style.display = "block";
 }
@@ -417,6 +477,10 @@ function calculate() {
 calculate();
 
 </script>
+
+</body>
+</html>
+
 
 </body>
 </html>
