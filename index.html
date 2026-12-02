@@ -19,10 +19,7 @@ body {
     font-family: Arial, sans-serif;
 }
 
-.container {
-    max-width: 800px;
-    margin: auto;
-}
+.container { max-width: 850px; margin: auto; }
 
 .header {
     display: flex;
@@ -32,16 +29,15 @@ body {
 }
 
 .header img {
-    width: 55px;
-    height: 55px;
+    width: 48px;
+    height: 48px;
     object-fit: contain;
 }
 
 h1 {
     text-align: center;
     color: #ff9d36;
-    font-size: 25px;
-    margin-bottom: 10px;
+    font-size: 24px;
 }
 
 .subtitle {
@@ -52,7 +48,7 @@ h1 {
 
 .skin {
     display: block;
-    width: 130px;
+    width: 125px;
     margin: 20px auto;
     image-rendering: pixelated;
 }
@@ -95,9 +91,7 @@ input {
     outline: none;
 }
 
-input:focus {
-    border-color: #ff9d36;
-}
+input:focus { border-color: #ff9d36; }
 
 button {
     width: 100%;
@@ -117,7 +111,8 @@ button:hover { filter: brightness(1.1); }
 .result-row {
     display: flex;
     justify-content: space-between;
-    gap: 15px;
+    align-items: center;
+    gap: 12px;
     padding: 12px 0;
     border-bottom: 1px solid #30394f;
 }
@@ -132,11 +127,11 @@ button:hover { filter: brightness(1.1); }
 
 .highlight {
     color: #ffad42;
-    font-size: 23px;
+    font-size: 21px;
 }
 
 .total {
-    font-size: 32px;
+    font-size: 31px;
     color: #65e69a;
     text-align: center;
     margin: 15px 0;
@@ -146,38 +141,48 @@ button:hover { filter: brightness(1.1); }
 .stacks {
     text-align: center;
     color: #aab0c0;
+    line-height: 1.7;
+}
+
+.axis-card {
+    background: #151c2b;
+    border: 1px solid #30394f;
+    border-radius: 9px;
+    padding: 15px;
+    margin-top: 12px;
+}
+
+.axis-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.axis-x { color: #60b8ff; }
+.axis-z { color: #ffad42; }
+
+.warning, .success, .info {
+    padding: 12px;
+    border-radius: 7px;
+    font-size: 13px;
     line-height: 1.6;
+    margin-top: 15px;
 }
 
 .warning {
     color: #ffbd66;
     background: #302719;
-    padding: 12px;
-    border-radius: 7px;
-    font-size: 13px;
-    line-height: 1.5;
-    margin-top: 15px;
 }
 
 .success {
     color: #8df0b1;
     background: #183326;
-    padding: 12px;
-    border-radius: 7px;
-    font-size: 13px;
-    line-height: 1.5;
-    margin-top: 15px;
 }
 
 .info {
     color: #aab0c0;
     background: #151c2b;
     border: 1px solid #30394f;
-    padding: 12px;
-    border-radius: 7px;
-    font-size: 13px;
-    line-height: 1.6;
-    margin-top: 12px;
 }
 
 .table-wrap { overflow-x: auto; }
@@ -213,8 +218,8 @@ td { color: #e0e4ed; }
     .coordinates { gap: 7px; }
     input { padding: 10px 6px; }
     .panel { padding: 15px; }
-    .header img { width: 38px; height: 38px; }
-    h1 { font-size: 20px; }
+    h1 { font-size: 19px; }
+    .header img { width: 35px; height: 35px; }
     .result-row { font-size: 13px; }
 }
 </style>
@@ -230,16 +235,13 @@ td { color: #e0e4ed; }
     </div>
 
     <p class="subtitle">
-        Calculadora experimental de alcance, Motion e carga
+        Calculadora experimental de alcance e distribuição de cargas
     </p>
 
-    <img src="Triziclo_jum.png"
-         alt="Skin de Minecraft"
-         class="skin">
+    <img src="Triziclo_jum.png" alt="Skin Minecraft" class="skin">
 
     <div class="panel">
         <h2>📍 Posição do canhão</h2>
-
         <div class="coordinates">
             <div>
                 <label for="cannonX">X</label>
@@ -258,11 +260,10 @@ td { color: #e0e4ed; }
 
     <div class="panel">
         <h2>🎯 Destino do disparo</h2>
-
         <div class="coordinates">
             <div>
                 <label for="targetX">X</label>
-                <input type="number" id="targetX" value="0">
+                <input type="number" id="targetX" value="1000">
             </div>
             <div>
                 <label for="targetY">Y</label>
@@ -281,16 +282,16 @@ td { color: #e0e4ed; }
 
     <div class="panel" id="result" style="display:none">
 
-        <h2>📊 Resultado do disparo</h2>
+        <h2>📊 Dados do disparo</h2>
 
         <div class="result-row">
             <span>Distância horizontal:</span>
-            <span class="result-value" id="distance">0</span>
+            <span class="result-value highlight" id="distance">-</span>
         </div>
 
         <div class="result-row">
             <span>Diferença de altura:</span>
-            <span class="result-value" id="vertical">0</span>
+            <span class="result-value" id="vertical">-</span>
         </div>
 
         <div class="result-row">
@@ -303,66 +304,94 @@ td { color: #e0e4ed; }
             <span class="result-value" id="directionZ">-</span>
         </div>
 
-        <h2 style="margin-top:25px">
-            📦 Configuração automática
-        </h2>
+        <h2 style="margin-top:25px">📦 Tolvas necessárias</h2>
 
-        <div class="total" id="hopperResult">0 tolvas</div>
+        <div class="total" id="hopperResult">-</div>
 
-        <p class="stacks" id="chargeInfo"></p>
+        <p class="stacks" id="hopperInfo"></p>
+
+        <h2 style="margin-top:25px">💣 Distribuição de Wind Charges</h2>
+
+        <div class="axis-card">
+            <div class="axis-title axis-x">🔵 Eixo X</div>
+            <div class="result-row">
+                <span>Wind Charges:</span>
+                <span class="result-value highlight" id="chargesX">-</span>
+            </div>
+            <div class="result-row">
+                <span>Stacks:</span>
+                <span class="result-value" id="stacksX">-</span>
+            </div>
+            <div class="result-row">
+                <span>Direção:</span>
+                <span class="result-value" id="signX">-</span>
+            </div>
+        </div>
+
+        <div class="axis-card">
+            <div class="axis-title axis-z">🟠 Eixo Z</div>
+            <div class="result-row">
+                <span>Wind Charges:</span>
+                <span class="result-value highlight" id="chargesZ">-</span>
+            </div>
+            <div class="result-row">
+                <span>Stacks:</span>
+                <span class="result-value" id="stacksZ">-</span>
+            </div>
+            <div class="result-row">
+                <span>Direção:</span>
+                <span class="result-value" id="signZ">-</span>
+            </div>
+        </div>
+
+        <div class="panel" style="background:#151c2b;margin-top:15px;margin-bottom:0">
+            <div class="result-row">
+                <strong>Total de Wind Charges:</strong>
+                <strong class="result-value highlight" id="totalCharges">-</strong>
+            </div>
+            <div class="result-row">
+                <strong>Total de stacks:</strong>
+                <strong class="result-value" id="totalStacks">-</strong>
+            </div>
+        </div>
+
+        <h2 style="margin-top:25px">⏱️ Alimentação das tolvas</h2>
 
         <div class="result-row">
-            <span>Wind Charges:</span>
-            <span class="result-value highlight" id="charges">0</span>
+            <span>Transferência conjunta:</span>
+            <span class="result-value" id="throughput">-</span>
         </div>
 
         <div class="result-row">
-            <span>Stacks totais:</span>
-            <span class="result-value" id="stacks">0</span>
+            <span>Tempo teórico:</span>
+            <span class="result-value highlight" id="loadingTime">-</span>
         </div>
 
-        <div class="result-row">
-            <span>Alimentação conjunta:</span>
-            <span class="result-value" id="throughput">0</span>
-        </div>
-
-        <div class="result-row">
-            <span>Tempo de transferência:</span>
-            <span class="result-value highlight" id="loadingTime">0</span>
-        </div>
-
-        <h2 style="margin-top:25px">
-            🌀 Motion estimado
-        </h2>
+        <h2 style="margin-top:25px">🌀 Motion estimado</h2>
 
         <div class="result-row">
             <span>Motion X:</span>
-            <span class="result-value" id="motionX">Não calibrado</span>
+            <span class="result-value axis-x" id="motionX">-</span>
         </div>
-
         <div class="result-row">
             <span>Motion Y:</span>
-            <span class="result-value highlight" id="motionY">0</span>
+            <span class="result-value" id="motionY">-</span>
         </div>
-
         <div class="result-row">
             <span>Motion Z:</span>
-            <span class="result-value highlight" id="motionZ">0</span>
+            <span class="result-value axis-z" id="motionZ">-</span>
         </div>
 
         <h2 style="text-align:center;margin-top:25px">
             📏 Alcance previsto
         </h2>
 
-        <div class="total" id="range">0 blocos</div>
+        <div class="total" id="range">-</div>
 
         <p class="stacks" id="rangeInfo"></p>
 
-        <div class="success" id="measuredInfo"
-             style="display:none"></div>
-
+        <div class="success" id="measuredInfo" style="display:none"></div>
         <div class="warning" id="warning"></div>
-
     </div>
 
     <div class="panel">
@@ -390,10 +419,11 @@ td { color: #e0e4ed; }
         </div>
 
         <div class="info">
-            Posição inicial: Z = 128.<br>
-            Modelo experimental:
-            D = 3147,936 × H − 76,535.<br>
-            Cada tolva contém 320 Wind Charges.
+            Modelo experimental de alcance:<br>
+            D = 3147,936 × H − 76,535<br>
+            H = número de tolvas.<br><br>
+            Cada tolva contém 320 Wind Charges (5 stacks).
+            A simetria entre X e Z é uma hipótese ainda por testar.
         </div>
     </div>
 
@@ -406,25 +436,22 @@ td { color: #e0e4ed; }
 <script>
 
 // ========================================
-// CALIBRAÇÃO EXPERIMENTAL
+// CONSTANTES EXPERIMENTAIS
 // ========================================
 
 const RANGE_PER_HOPPER = 3147.93604651;
 const RANGE_INTERCEPT = -76.53488372;
 
 const CHARGES_PER_HOPPER = 320;
-
-// Transferência teórica de uma tolva:
-// 1 objeto a cada 8 ticks = 2,5 objetos/s.
-
 const HOPPER_RATE = 2.5;
 
 // Motion aproximado das experiências anteriores.
+// Valores por tolva no eixo Z.
 
 const MOTION_Z_PER_HOPPER = 216.15;
 const MOTION_Y_PER_HOPPER = -54.11;
 
-// Distâncias reais medidas.
+// Medições reais do canhão no eixo Z positivo.
 
 const measuredRanges = {
     1: 3174,
@@ -435,7 +462,7 @@ const measuredRanges = {
     10: 31761
 };
 
-function formatNumber(value) {
+function fmt(value) {
     return value.toLocaleString("pt-PT", {
         maximumFractionDigits: 2
     });
@@ -445,15 +472,13 @@ function formatTime(seconds) {
     const minutes = Math.floor(seconds / 60);
     const remaining = Math.round(seconds % 60);
 
-    if (minutes === 0) {
-        return remaining + " s";
-    }
+    if (minutes === 0) return remaining + " s";
 
     return minutes + " min " + remaining + " s";
 }
 
 // ========================================
-// CALCULADORA PRINCIPAL
+// DISTRIBUIÇÃO DE CARGAS
 // ========================================
 
 function calculate() {
@@ -466,38 +491,31 @@ function calculate() {
     const ty = Number(document.getElementById("targetY").value);
     const tz = Number(document.getElementById("targetZ").value);
 
-    const inputs = [cx, cy, cz, tx, ty, tz];
+    const values = [cx, cy, cz, tx, ty, tz];
 
-    if (!inputs.every(Number.isFinite)) {
+    if (!values.every(Number.isFinite)) {
         alert("Introduz coordenadas válidas.");
         return;
     }
-
-    // Diferenças de coordenadas.
 
     const dx = tx - cx;
     const dy = ty - cy;
     const dz = tz - cz;
 
-    // Distância horizontal real até ao alvo.
+    const absX = Math.abs(dx);
+    const absZ = Math.abs(dz);
 
-    const distance = Math.hypot(dx, dz);
+    const distance = Math.hypot(absX, absZ);
 
     if (distance === 0) {
         alert("O destino tem de estar afastado do canhão.");
         return;
     }
 
-    // A calibração só é válida no sentido Z positivo.
-    // Não fingimos que X e Y estão calibrados.
+    // Número de tolvas calculado pela distância total.
+    // O modelo assume simetria entre os eixos X e Z.
 
-    const isCalibratedDirection = dx === 0 && dz > 0 && dy === 0;
-
-    // O alcance calibrado é medido ao longo de Z.
-    // Para destinos noutras direções, a estimativa é apenas
-    // uma referência matemática, não uma previsão validada.
-
-    const requiredHoppers = Math.max(
+    const hoppers = Math.max(
         1,
         Math.ceil(
             (distance - RANGE_INTERCEPT) /
@@ -505,42 +523,62 @@ function calculate() {
         )
     );
 
-    const totalCharges =
-        requiredHoppers * CHARGES_PER_HOPPER;
+    const totalCharges = hoppers * CHARGES_PER_HOPPER;
 
+    // Distribuição proporcional das cargas.
+    // O arredondamento garante que X + Z = total.
+
+    let chargesX = Math.round(
+        totalCharges * absX / distance
+    );
+
+    let chargesZ = totalCharges - chargesX;
+
+    const stacksX = chargesX / 64;
+    const stacksZ = chargesZ / 64;
     const totalStacks = totalCharges / 64;
 
-    // Fluxo teórico de transferência das tolvas.
+    // Fluxo teórico de transferência.
 
-    const totalThroughput =
-        requiredHoppers * HOPPER_RATE;
+    const throughput = hoppers * HOPPER_RATE;
+    const loadingSeconds = totalCharges / throughput;
 
-    const loadingSeconds =
-        totalCharges / totalThroughput;
-
-    // Alcance previsto no eixo calibrado.
+    // Alcance previsto.
 
     const predictedRange =
-        RANGE_PER_HOPPER * requiredHoppers +
-        RANGE_INTERCEPT;
+        RANGE_PER_HOPPER * hoppers + RANGE_INTERCEPT;
 
-    // Motion: só estimativa no sentido Z positivo.
+    const margin = predictedRange - distance;
 
-    const motionY =
-        MOTION_Y_PER_HOPPER * requiredHoppers;
+    // Motion: distribui a referência de movimento entre X e Z.
+    // É uma estimativa baseada na hipótese de simetria.
+
+    const directionX = dx === 0 ? 0 : Math.sign(dx);
+    const directionZ = dz === 0 ? 0 : Math.sign(dz);
+
+    const motionX =
+        MOTION_Z_PER_HOPPER *
+        hoppers *
+        (absX / distance) *
+        directionX;
 
     const motionZ =
-        MOTION_Z_PER_HOPPER * requiredHoppers;
+        MOTION_Z_PER_HOPPER *
+        hoppers *
+        (absZ / distance) *
+        directionZ;
+
+    const motionY = MOTION_Y_PER_HOPPER * hoppers;
 
     // ========================================
-    // APRESENTAÇÃO DOS RESULTADOS
+    // APRESENTAR RESULTADOS
     // ========================================
 
     document.getElementById("distance").textContent =
-        formatNumber(distance) + " blocos";
+        fmt(distance) + " blocos";
 
     document.getElementById("vertical").textContent =
-        (dy > 0 ? "+" : "") + formatNumber(dy) + " blocos";
+        (dy > 0 ? "+" : "") + fmt(dy) + " blocos";
 
     document.getElementById("directionX").textContent =
         dx > 0 ? "X positivo →" :
@@ -552,99 +590,123 @@ function calculate() {
         dz < 0 ? "↑ Z negativo" :
         "Sem deslocamento em Z";
 
-    // Tolvas e cargas.
-
     document.getElementById("hopperResult").textContent =
-        requiredHoppers + " tolvas";
+        hoppers + " tolvas";
 
-    document.getElementById("chargeInfo").textContent =
-        "Cada tolva contém 5 stacks de 64 cargas.";
+    document.getElementById("hopperInfo").textContent =
+        hoppers + " × 5 stacks = " +
+        totalStacks + " stacks de Wind Charges.";
 
-    document.getElementById("charges").textContent =
-        formatNumber(totalCharges);
+    document.getElementById("chargesX").textContent =
+        fmt(chargesX);
 
-    document.getElementById("stacks").textContent =
-        formatNumber(totalStacks) + " stacks";
+    document.getElementById("stacksX").textContent =
+        fmt(stacksX) + " stacks";
+
+    document.getElementById("signX").textContent =
+        dx > 0 ? "X positivo" :
+        dx < 0 ? "X negativo" :
+        "Sem cargas";
+
+    document.getElementById("chargesZ").textContent =
+        fmt(chargesZ);
+
+    document.getElementById("stacksZ").textContent =
+        fmt(stacksZ) + " stacks";
+
+    document.getElementById("signZ").textContent =
+        dz > 0 ? "Z positivo" :
+        dz < 0 ? "Z negativo" :
+        "Sem cargas";
+
+    document.getElementById("totalCharges").textContent =
+        fmt(totalCharges);
+
+    document.getElementById("totalStacks").textContent =
+        fmt(totalStacks);
 
     document.getElementById("throughput").textContent =
-        formatNumber(totalThroughput) + " cargas/s";
+        fmt(throughput) + " cargas/s";
 
     document.getElementById("loadingTime").textContent =
         formatTime(loadingSeconds);
 
-    // Motion.
-
     document.getElementById("motionX").textContent =
-        "Não calibrado";
+        fmt(motionX);
 
     document.getElementById("motionY").textContent =
-        formatNumber(motionY);
+        fmt(motionY);
 
     document.getElementById("motionZ").textContent =
-        formatNumber(motionZ);
-
-    // Alcance.
+        fmt(motionZ);
 
     document.getElementById("range").textContent =
-        formatNumber(predictedRange) + " blocos";
+        fmt(predictedRange) + " blocos";
 
     document.getElementById("rangeInfo").textContent =
-        "Alcance calculado para " +
-        requiredHoppers + " tolvas.";
+        "Margem teórica: " + fmt(margin) +
+        " blocos além do destino.";
 
-    // Medição real correspondente, se existir.
+    // Medição real, quando existe o número de tolvas.
 
     const measuredInfo =
         document.getElementById("measuredInfo");
 
-    if (measuredRanges[requiredHoppers] !== undefined) {
+    if (measuredRanges[hoppers] !== undefined) {
         measuredInfo.style.display = "block";
 
         measuredInfo.textContent =
-            "Medição real: " +
-            formatNumber(measuredRanges[requiredHoppers]) +
-            " blocos com " + requiredHoppers + " tolvas.";
+            "Medição real com " + hoppers + " tolvas: " +
+            fmt(measuredRanges[hoppers]) + " blocos no eixo Z positivo.";
     } else {
         measuredInfo.style.display = "none";
     }
 
-    // Avisos sobre os limites da calibração.
+    // Avisos sobre as hipóteses.
 
     const warnings = [];
 
-    if (!isCalibratedDirection) {
+    if (dx !== 0) {
         warnings.push(
-            "ATENÇÃO: a calibração foi feita apenas no eixo Z positivo, " +
-            "à mesma altura. O número de tolvas apresentado é uma " +
-            "estimativa matemática, não uma previsão validada para esta direção."
+            "O cálculo de X assume que o canhão tem o mesmo desempenho " +
+            "nos dois eixos. Ainda é necessário validar esta simetria."
+        );
+    }
+
+    if (dy !== 0) {
+        warnings.push(
+            "O modelo de alcance é horizontal. A diferença de altura " +
+            "não está incluída na calibração."
+        );
+    }
+
+    if (dz < 0) {
+        warnings.push(
+            "O sentido Z negativo ainda não foi calibrado."
         );
     }
 
     warnings.push(
-        "O tempo é uma estimativa teórica de transferência. " +
-        "Pressupõe que todas as tolvas trabalham continuamente e " +
-        "que o dispensador consome as cargas à mesma velocidade."
+        "O Motion X/Z é uma estimativa proporcional, não uma medição " +
+        "confirmada para disparos diagonais."
     );
 
     warnings.push(
-        "O Motion é uma estimativa separada e não determina sozinho " +
-        "a distância final."
+        "O tempo é teórico: pressupõe transferência contínua de " +
+        "2,5 objetos por segundo por tolva."
     );
 
     document.getElementById("warning").textContent =
         warnings.join(" ");
 
-    document.getElementById("result").style.display =
-        "block";
+    document.getElementById("result").style.display = "block";
 }
 
-// Atualizar automaticamente quando as coordenadas mudam.
+// Atualização automática ao alterar qualquer coordenada.
 
 document.querySelectorAll("input").forEach(input => {
     input.addEventListener("input", calculate);
 });
-
-// Cálculo inicial.
 
 calculate();
 
