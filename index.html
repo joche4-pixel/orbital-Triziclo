@@ -282,8 +282,6 @@ td {
         class="skin"
     >
 
-    <!-- POSIÇÃO DO CANHÃO -->
-
     <div class="panel">
         <h2>📍 Posição do canhão</h2>
 
@@ -304,8 +302,6 @@ td {
             </div>
         </div>
     </div>
-
-    <!-- DESTINO -->
 
     <div class="panel">
         <h2>🎯 Destino do disparo</h2>
@@ -332,14 +328,12 @@ td {
         🚀 CALCULAR DISPARO
     </button>
 
-    <!-- RESULTADOS -->
-
     <div class="panel" id="result">
 
         <h2>📊 Dados do disparo</h2>
 
         <div class="result-row">
-            <span>Distância horizontal:</span>
+            <span>Distância horizontal até ao destino:</span>
             <span class="result-value highlight" id="distance">-</span>
         </div>
 
@@ -370,21 +364,24 @@ td {
             💣 Distribuição de Wind Charges
         </h2>
 
-        <!-- EIXO X -->
-
         <div class="axis-card">
 
             <div class="axis-title axis-x">
-                🔵 Eixo X
+                🔵 Dispensador X
             </div>
 
             <div class="result-row">
-                <span>Wind Charges:</span>
+                <span>Distância X:</span>
+                <span class="result-value" id="distanceX">-</span>
+            </div>
+
+            <div class="result-row">
+                <span>Wind Charges X:</span>
                 <span class="result-value highlight" id="chargesX">-</span>
             </div>
 
             <div class="result-row">
-                <span>Stacks:</span>
+                <span>Stacks X:</span>
                 <span class="result-value" id="stacksX">-</span>
             </div>
 
@@ -394,27 +391,35 @@ td {
             </div>
 
             <div class="result-row">
-                <span>Tempo de alimentação:</span>
+                <span>Tempo de alimentação X:</span>
                 <span class="result-value" id="timeX">-</span>
+            </div>
+
+            <div class="result-row">
+                <span>Alcance previsto X:</span>
+                <span class="result-value" id="rangeX">-</span>
             </div>
 
         </div>
 
-        <!-- EIXO Z -->
-
         <div class="axis-card">
 
             <div class="axis-title axis-z">
-                🟠 Eixo Z
+                🟠 Dispensador Z
             </div>
 
             <div class="result-row">
-                <span>Wind Charges:</span>
+                <span>Distância Z:</span>
+                <span class="result-value" id="distanceZ">-</span>
+            </div>
+
+            <div class="result-row">
+                <span>Wind Charges Z:</span>
                 <span class="result-value highlight" id="chargesZ">-</span>
             </div>
 
             <div class="result-row">
-                <span>Stacks:</span>
+                <span>Stacks Z:</span>
                 <span class="result-value" id="stacksZ">-</span>
             </div>
 
@@ -424,15 +429,20 @@ td {
             </div>
 
             <div class="result-row">
-                <span>Tempo de alimentação:</span>
+                <span>Tempo de alimentação Z:</span>
                 <span class="result-value" id="timeZ">-</span>
+            </div>
+
+            <div class="result-row">
+                <span>Alcance previsto Z:</span>
+                <span class="result-value" id="rangeZ">-</span>
             </div>
 
         </div>
 
-        <!-- TOTAIS -->
-
         <div class="axis-card">
+
+            <h2>📦 Totais</h2>
 
             <div class="result-row">
                 <strong>Total de Hoppers:</strong>
@@ -456,8 +466,6 @@ td {
 
         </div>
 
-        <!-- MOTION -->
-
         <h2 style="margin-top:25px">
             🌀 Motion estimado
         </h2>
@@ -477,10 +485,8 @@ td {
             <span class="result-value axis-z" id="motionZ">-</span>
         </div>
 
-        <!-- ALCANCE -->
-
         <h2 style="text-align:center;margin-top:25px">
-            📏 Alcance previsto
+            📏 Alcance horizontal previsto
         </h2>
 
         <div class="total" id="range">-</div>
@@ -492,8 +498,6 @@ td {
         <div class="warning" id="warning"></div>
 
     </div>
-
-    <!-- CALIBRAÇÃO -->
 
     <div class="panel">
 
@@ -522,7 +526,7 @@ td {
         </div>
 
         <div class="info">
-            <strong>Modelo experimental de alcance:</strong><br>
+            <strong>Modelo experimental:</strong><br>
             D = 3147,936 × H − 76,535<br><br>
 
             Cada unidade de carga corresponde a 320 Wind Charges
@@ -532,7 +536,10 @@ td {
             (9 stacks).<br><br>
 
             Cada Hopper adicional: 320 Wind Charges
-            (5 stacks).
+            (5 stacks).<br><br>
+
+            Os eixos X e Z utilizam o mesmo modelo experimental,
+            mas são calculados independentemente.
         </div>
 
     </div>
@@ -559,8 +566,6 @@ const HOPPER_RATE = 2.5;
 
 const MOTION_Z_PER_HOPPER = 216.15;
 const MOTION_Y_PER_HOPPER = -54.11;
-
-// Medições reais do canhão no eixo Z positivo.
 
 const measuredRanges = {
     1: 3174,
@@ -603,13 +608,9 @@ function formatTime(seconds) {
 
 function calculateHoppers(charges) {
 
-    // Até 9 stacks, o dispensador guarda tudo.
-
     if (charges <= DISPENSER_CAPACITY) {
         return 0;
     }
-
-    // Cargas que excedem a capacidade.
 
     const extraCharges = charges - DISPENSER_CAPACITY;
 
@@ -634,6 +635,53 @@ function calculateLoadingTime(charges, hoppers) {
     const throughput = hoppers * HOPPER_RATE;
 
     return extraCharges / throughput;
+}
+
+// ========================================
+// CÁLCULO INDEPENDENTE DE CADA EIXO
+// ========================================
+
+function calculateAxis(axisDistance) {
+
+    if (axisDistance === 0) {
+        return {
+            units: 0,
+            charges: 0,
+            stacks: 0,
+            hoppers: 0,
+            time: 0,
+            range: 0
+        };
+    }
+
+    const units = Math.max(
+        1,
+        Math.ceil(
+            (axisDistance - RANGE_INTERCEPT) /
+            RANGE_PER_HOPPER
+        )
+    );
+
+    const charges = units * CHARGES_PER_HOPPER;
+
+    const stacks = charges / 64;
+
+    const hoppers = calculateHoppers(charges);
+
+    const time = calculateLoadingTime(charges, hoppers);
+
+    const range =
+        RANGE_PER_HOPPER * units +
+        RANGE_INTERCEPT;
+
+    return {
+        units,
+        charges,
+        stacks,
+        hoppers,
+        time,
+        range
+    };
 }
 
 // ========================================
@@ -666,8 +714,6 @@ function calculate() {
     const absX = Math.abs(dx);
     const absZ = Math.abs(dz);
 
-    // Distância horizontal.
-
     const distance = Math.hypot(absX, absZ);
 
     if (distance === 0) {
@@ -675,94 +721,68 @@ function calculate() {
         return;
     }
 
-    // ========================================
-    // QUANTIDADE TOTAL DE CARGAS
-    // ========================================
+    // Cada dispensador calcula a sua própria distância.
 
-    const rangeUnits = Math.max(
-        1,
-        Math.ceil(
-            (distance - RANGE_INTERCEPT) /
-            RANGE_PER_HOPPER
-        )
-    );
-
-    const totalCharges =
-        rangeUnits * CHARGES_PER_HOPPER;
+    const axisX = calculateAxis(absX);
+    const axisZ = calculateAxis(absZ);
 
     // ========================================
-    // DISTRIBUIÇÃO X / Z
+    // TOTAIS
     // ========================================
 
-    let chargesX = Math.round(
-        totalCharges * absX / distance
-    );
+    const chargesX = axisX.charges;
+    const chargesZ = axisZ.charges;
 
-    let chargesZ = totalCharges - chargesX;
+    const stacksX = axisX.stacks;
+    const stacksZ = axisZ.stacks;
 
-    const stacksX = chargesX / 64;
-    const stacksZ = chargesZ / 64;
-
-    const totalStacks = totalCharges / 64;
-
-    // ========================================
-    // HOPPERS INDEPENDENTES
-    // ========================================
-
-    const hoppersX = calculateHoppers(chargesX);
-    const hoppersZ = calculateHoppers(chargesZ);
+    const hoppersX = axisX.hoppers;
+    const hoppersZ = axisZ.hoppers;
 
     const totalHoppers = hoppersX + hoppersZ;
 
-    // ========================================
-    // TEMPOS INDEPENDENTES
-    // ========================================
+    const totalCharges = chargesX + chargesZ;
 
-    const timeX = calculateLoadingTime(
-        chargesX,
-        hoppersX
-    );
+    const totalStacks = totalCharges / 64;
 
-    const timeZ = calculateLoadingTime(
-        chargesZ,
-        hoppersZ
-    );
+    const timeX = axisX.time;
+    const timeZ = axisZ.time;
 
     // Os dois dispensadores trabalham em paralelo.
 
     const totalLoadingTime = Math.max(timeX, timeZ);
 
     // ========================================
-    // ALCANCE PREVISTO
+    // ALCANCE
     // ========================================
 
-    const predictedRange =
-        RANGE_PER_HOPPER * rangeUnits +
-        RANGE_INTERCEPT;
+    const predictedRangeX = axisX.range;
+    const predictedRangeZ = axisZ.range;
+
+    const predictedRange = Math.hypot(
+        predictedRangeX,
+        predictedRangeZ
+    );
 
     const margin = predictedRange - distance;
 
     // ========================================
-    // MOTION ESTIMADO
+    // MOTION
     // ========================================
-
-    const directionX = Math.sign(dx);
-    const directionZ = Math.sign(dz);
 
     const motionX =
         MOTION_Z_PER_HOPPER *
-        rangeUnits *
-        (absX / distance) *
-        directionX;
+        axisX.units *
+        Math.sign(dx);
 
     const motionZ =
         MOTION_Z_PER_HOPPER *
-        rangeUnits *
-        (absZ / distance) *
-        directionZ;
+        axisZ.units *
+        Math.sign(dz);
 
     const motionY =
-        MOTION_Y_PER_HOPPER * rangeUnits;
+        MOTION_Y_PER_HOPPER *
+        Math.max(axisX.units, axisZ.units);
 
     // ========================================
     // RESULTADOS GERAIS
@@ -788,6 +808,9 @@ function calculate() {
     // EIXO X
     // ========================================
 
+    document.getElementById("distanceX").textContent =
+        fmt(absX) + " blocos";
+
     document.getElementById("chargesX").textContent =
         fmt(chargesX);
 
@@ -800,9 +823,15 @@ function calculate() {
     document.getElementById("timeX").textContent =
         formatTime(timeX);
 
+    document.getElementById("rangeX").textContent =
+        fmt(predictedRangeX) + " blocos";
+
     // ========================================
     // EIXO Z
     // ========================================
+
+    document.getElementById("distanceZ").textContent =
+        fmt(absZ) + " blocos";
 
     document.getElementById("chargesZ").textContent =
         fmt(chargesZ);
@@ -816,6 +845,9 @@ function calculate() {
     document.getElementById("timeZ").textContent =
         formatTime(timeZ);
 
+    document.getElementById("rangeZ").textContent =
+        fmt(predictedRangeZ) + " blocos";
+
     // ========================================
     // TOTAIS
     // ========================================
@@ -825,6 +857,11 @@ function calculate() {
 
     document.getElementById("totalHoppersResult").textContent =
         totalHoppers + " Hoppers";
+
+    document.getElementById("hopperInfo").textContent =
+        "X: " + hoppersX +
+        " Hoppers | Z: " + hoppersZ +
+        " Hoppers";
 
     document.getElementById("totalCharges").textContent =
         fmt(totalCharges);
@@ -849,15 +886,17 @@ function calculate() {
         fmt(motionZ);
 
     // ========================================
-    // ALCANCE
+    // ALCANCE HORIZONTAL
     // ========================================
 
     document.getElementById("range").textContent =
         fmt(predictedRange) + " blocos";
 
     document.getElementById("rangeInfo").textContent =
-        "Margem teórica: " + fmt(margin) +
-        " blocos além do destino.";
+        "Alcance X: " + fmt(predictedRangeX) +
+        " | Alcance Z: " + fmt(predictedRangeZ) +
+        " | Margem teórica: " + fmt(margin) +
+        " blocos.";
 
     // ========================================
     // COMPARAÇÃO COM MEDIÇÕES REAIS
@@ -866,15 +905,31 @@ function calculate() {
     const measuredInfo =
         document.getElementById("measuredInfo");
 
-    if (measuredRanges[rangeUnits] !== undefined) {
+    if (
+        absX === 0 &&
+        measuredRanges[axisZ.units] !== undefined
+    ) {
 
         measuredInfo.style.display = "block";
 
         measuredInfo.textContent =
-            "Medição real: " +
-            fmt(measuredRanges[rangeUnits]) +
-            " blocos com " + rangeUnits +
-            " unidades de carga no eixo Z positivo.";
+            "Medição real no eixo Z: " +
+            fmt(measuredRanges[axisZ.units]) +
+            " blocos com " + axisZ.units +
+            " unidades de carga.";
+
+    } else if (
+        absZ === 0 &&
+        measuredRanges[axisX.units] !== undefined
+    ) {
+
+        measuredInfo.style.display = "block";
+
+        measuredInfo.textContent =
+            "Medição real no eixo Z usada como referência " +
+            "para o eixo X: " +
+            fmt(measuredRanges[axisX.units]) +
+            " blocos.";
 
     } else {
 
@@ -888,21 +943,9 @@ function calculate() {
 
     const warnings = [];
 
-    if (hoppersX === 0 && chargesX > 0) {
+    if (dx !== 0 && dz !== 0) {
         warnings.push(
-            "O dispensador X armazena as cargas sem Hoppers."
-        );
-    }
-
-    if (hoppersZ === 0 && chargesZ > 0) {
-        warnings.push(
-            "O dispensador Z armazena as cargas sem Hoppers."
-        );
-    }
-
-    if (dx !== 0) {
-        warnings.push(
-            "A simetria entre X e Z é uma hipótese experimental."
+            "O alcance diagonal combinado é uma estimativa."
         );
     }
 
@@ -912,22 +955,23 @@ function calculate() {
         );
     }
 
-    if (dz < 0) {
+    if (dx < 0 || dz < 0) {
         warnings.push(
-            "O sentido Z negativo ainda não foi calibrado."
+            "O sentido negativo dos eixos ainda não foi calibrado."
         );
     }
 
     warnings.push(
-        "O tempo é teórico: considera 2,5 cargas/s por Hopper. " +
-        "Os dois dispensadores trabalham em paralelo."
+        "O modelo de X usa a calibração de Z por simetria dos dispensadores."
+    );
+
+    warnings.push(
+        "O tempo é teórico: considera 2,5 cargas/s por Hopper."
     );
 
     document.getElementById("warning").textContent =
         warnings.join(" ");
 
-    document.getElementById("result").style.display =
-        "block";
 }
 
 // ========================================
