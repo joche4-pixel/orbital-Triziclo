@@ -507,30 +507,34 @@ td {
             <table>
                 <thead>
                     <tr>
-                        <th>Hoppers</th>
-                        <th>Cargas</th>
-                        <th>Z final</th>
-                        <th>Distância</th>
+                        <th>Wind Charges</th>
+                        <th>Distância medida</th>
+                        <th>Eixo</th>
                     </tr>
                 </thead>
 
                 <tbody>
-                    <tr><td>1</td><td>320</td><td>3302</td><td>3174</td></tr>
-                    <tr><td>2</td><td>640</td><td>6483</td><td>6355</td></tr>
-                    <tr><td>3</td><td>960</td><td>9664</td><td>9536</td></tr>
-                    <tr><td>5</td><td>1600</td><td>15344</td><td>15216</td></tr>
-                    <tr><td>7</td><td>2240</td><td>21769</td><td>21641</td></tr>
-                    <tr><td>10</td><td>3200</td><td>31889</td><td>31761</td></tr>
+                    <tr><td>64</td><td>636</td><td>Z</td></tr>
+                    <tr><td>64</td><td>637</td><td>X</td></tr>
+                    <tr><td>128</td><td>1269</td><td>Z</td></tr>
+                    <tr><td>192</td><td>1904</td><td>Z</td></tr>
+                    <tr><td>256</td><td>2541</td><td>Z</td></tr>
+                    <tr><td>320</td><td>3174</td><td>Z</td></tr>
+                    <tr><td>640</td><td>6355</td><td>Z</td></tr>
+                    <tr><td>960</td><td>9536</td><td>Z</td></tr>
+                    <tr><td>1600</td><td>15216</td><td>Z</td></tr>
+                    <tr><td>2240</td><td>21641</td><td>Z</td></tr>
+                    <tr><td>3200</td><td>31761</td><td>Z</td></tr>
                 </tbody>
             </table>
         </div>
 
         <div class="info">
-            <strong>Modelo experimental:</strong><br>
-            D = 3147,936 × H − 76,535<br><br>
+            <strong>Modelo experimental atualizado:</strong><br>
+            Distância = 9,9172 × Wind Charges + 0,13<br><br>
 
-            Cada unidade de carga corresponde a 320 Wind Charges
-            (5 stacks).<br><br>
+            Wind Charges necessárias = distância pretendida
+            dividida por 9,9172, arredondada para cima.<br><br>
 
             Capacidade de cada dispensador: 576 Wind Charges
             (9 stacks).<br><br>
@@ -539,7 +543,10 @@ td {
             (5 stacks).<br><br>
 
             Os eixos X e Z utilizam o mesmo modelo experimental,
-            mas são calculados independentemente.
+            calculado independentemente.<br><br>
+
+            As medições abaixo de 320 cargas foram feitas no eixo Z.
+            O eixo X foi inicialmente comparado com 64 cargas.
         </div>
 
     </div>
@@ -556,24 +563,32 @@ td {
 // CONSTANTES EXPERIMENTAIS
 // ========================================
 
-const RANGE_PER_HOPPER = 3147.93604651;
-const RANGE_INTERCEPT = -76.53488372;
+// Nova calibração baseada nas medições de 64 a 320 cargas.
+const RANGE_PER_CHARGE = 9.9172;
+const RANGE_INTERCEPT = 0.13;
 
-const CHARGES_PER_HOPPER = 320;
 const DISPENSER_CAPACITY = 576;
+const CHARGES_PER_HOPPER = 320;
 
 const HOPPER_RATE = 2.5;
 
+// Motion antigo convertido para unidades de 320 cargas.
+// Continua a ser uma estimativa, não uma calibração nova.
 const MOTION_Z_PER_HOPPER = 216.15;
 const MOTION_Y_PER_HOPPER = -54.11;
 
+// Medições reais de alcance no eixo Z.
 const measuredRanges = {
-    1: 3174,
-    2: 6355,
-    3: 9536,
-    5: 15216,
-    7: 21641,
-    10: 31761
+    64: 636,
+    128: 1269,
+    192: 1904,
+    256: 2541,
+    320: 3174,
+    640: 6355,
+    960: 9536,
+    1600: 15216,
+    2240: 21641,
+    3200: 31761
 };
 
 // ========================================
@@ -654,15 +669,19 @@ function calculateAxis(axisDistance) {
         };
     }
 
-    const units = Math.max(
+    // Calcula primeiro as cargas de forma contínua.
+    // Só arredonda o número final de Wind Charges.
+    const rawCharges =
+        (axisDistance - RANGE_INTERCEPT) /
+        RANGE_PER_CHARGE;
+
+    const charges = Math.max(
         1,
-        Math.ceil(
-            (axisDistance - RANGE_INTERCEPT) /
-            RANGE_PER_HOPPER
-        )
+        Math.ceil(rawCharges)
     );
 
-    const charges = units * CHARGES_PER_HOPPER;
+    // Uma unidade de Motion corresponde a 320 cargas.
+    const units = charges / CHARGES_PER_HOPPER;
 
     const stacks = charges / 64;
 
@@ -670,8 +689,9 @@ function calculateAxis(axisDistance) {
 
     const time = calculateLoadingTime(charges, hoppers);
 
+    // Alcance previsto com a quantidade inteira de cargas.
     const range =
-        RANGE_PER_HOPPER * units +
+        RANGE_PER_CHARGE * charges +
         RANGE_INTERCEPT;
 
     return {
@@ -749,7 +769,6 @@ function calculate() {
     const timeZ = axisZ.time;
 
     // Os dois dispensadores trabalham em paralelo.
-
     const totalLoadingTime = Math.max(timeX, timeZ);
 
     // ========================================
@@ -907,20 +926,20 @@ function calculate() {
 
     if (
         absX === 0 &&
-        measuredRanges[axisZ.units] !== undefined
+        measuredRanges[chargesZ] !== undefined
     ) {
 
         measuredInfo.style.display = "block";
 
         measuredInfo.textContent =
             "Medição real no eixo Z: " +
-            fmt(measuredRanges[axisZ.units]) +
-            " blocos com " + axisZ.units +
-            " unidades de carga.";
+            fmt(measuredRanges[chargesZ]) +
+            " blocos com " + chargesZ +
+            " Wind Charges.";
 
     } else if (
         absZ === 0 &&
-        measuredRanges[axisX.units] !== undefined
+        measuredRanges[chargesX] !== undefined
     ) {
 
         measuredInfo.style.display = "block";
@@ -928,7 +947,7 @@ function calculate() {
         measuredInfo.textContent =
             "Medição real no eixo Z usada como referência " +
             "para o eixo X: " +
-            fmt(measuredRanges[axisX.units]) +
+            fmt(measuredRanges[chargesX]) +
             " blocos.";
 
     } else {
@@ -962,7 +981,11 @@ function calculate() {
     }
 
     warnings.push(
-        "O modelo de X usa a calibração de Z por simetria dos dispensadores."
+        "A calibração X/Z usa a mesma fórmula, com base nos testes realizados."
+    );
+
+    warnings.push(
+        "O modelo de Motion é aproximado e ainda precisa de calibração."
     );
 
     warnings.push(
@@ -988,4 +1011,3 @@ calculate();
 
 </body>
 </html>
-
