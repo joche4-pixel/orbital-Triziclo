@@ -6,12 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Orbital Triziclo TNT Calculator</title>
-<link rel="icon" type="image/jpeg" href="tung.png">
+<link rel="icon" type="image/png" href="tung.png">
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -21,10 +19,7 @@ body {
     font-family: Arial, sans-serif;
 }
 
-.container {
-    max-width: 850px;
-    margin: auto;
-}
+.container { max-width: 850px; margin: auto; }
 
 .header {
     display: flex;
@@ -96,13 +91,9 @@ input {
     outline: none;
 }
 
-input:focus {
-    border-color: #ff9d36;
-}
+input:focus { border-color: #ff9d36; }
 
-.tnt-selector {
-    max-width: 250px;
-}
+.tnt-selector { max-width: 250px; }
 
 .tnt-selector input {
     font-size: 20px;
@@ -123,9 +114,7 @@ button {
     margin: 5px 0 20px;
 }
 
-button:hover {
-    filter: brightness(1.1);
-}
+button:hover { filter: brightness(1.1); }
 
 .result-row {
     display: flex;
@@ -136,9 +125,7 @@ button:hover {
     border-bottom: 1px solid #30394f;
 }
 
-.result-row:last-child {
-    border-bottom: none;
-}
+.result-row:last-child { border-bottom: none; }
 
 .result-value {
     font-weight: bold;
@@ -179,13 +166,8 @@ button:hover {
     margin-bottom: 8px;
 }
 
-.axis-x {
-    color: #60b8ff;
-}
-
-.axis-z {
-    color: #ffad42;
-}
+.axis-x { color: #60b8ff; }
+.axis-z { color: #ffad42; }
 
 .warning, .success, .info {
     padding: 12px;
@@ -211,9 +193,7 @@ button:hover {
     border: 1px solid #30394f;
 }
 
-.table-wrap {
-    overflow-x: auto;
-}
+.table-wrap { overflow-x: auto; }
 
 table {
     width: 100%;
@@ -233,9 +213,7 @@ th {
     background: #151a27;
 }
 
-td {
-    color: #e0e4ed;
-}
+td { color: #e0e4ed; }
 
 .footer {
     text-align: center;
@@ -245,30 +223,12 @@ td {
 }
 
 @media (max-width: 450px) {
-    .coordinates {
-        gap: 7px;
-    }
-
-    input {
-        padding: 10px 6px;
-    }
-
-    .panel {
-        padding: 15px;
-    }
-
-    h1 {
-        font-size: 19px;
-    }
-
-    .header img {
-        width: 35px;
-        height: 35px;
-    }
-
-    .result-row {
-        font-size: 13px;
-    }
+    .coordinates { gap: 7px; }
+    input { padding: 10px 6px; }
+    .panel { padding: 15px; }
+    h1 { font-size: 19px; }
+    .header img { width: 35px; height: 35px; }
+    .result-row { font-size: 13px; }
 }
 </style>
 </head>
@@ -286,26 +246,19 @@ td {
         Calculadora experimental de alcance e distribuição de cargas
     </p>
 
-    <img
-        src="Triziclo_jum.png"
-        alt="Skin Minecraft"
-        class="skin"
-    >
+    <img src="Triziclo_jum.png" alt="Skin Minecraft" class="skin">
 
     <div class="panel">
         <h2>📍 Posição do canhão</h2>
-
         <div class="coordinates">
             <div>
                 <label for="cannonX">X</label>
                 <input type="number" id="cannonX" value="0">
             </div>
-
             <div>
                 <label for="cannonY">Y</label>
                 <input type="number" id="cannonY" value="-60">
             </div>
-
             <div>
                 <label for="cannonZ">Z</label>
                 <input type="number" id="cannonZ" value="128">
@@ -315,18 +268,15 @@ td {
 
     <div class="panel">
         <h2>🎯 Destino do disparo</h2>
-
         <div class="coordinates">
             <div>
                 <label for="targetX">X</label>
                 <input type="number" id="targetX" value="500">
             </div>
-
             <div>
                 <label for="targetY">Y</label>
                 <input type="number" id="targetY" value="-60">
             </div>
-
             <div>
                 <label for="targetZ">Z</label>
                 <input type="number" id="targetZ" value="500">
@@ -334,26 +284,15 @@ td {
         </div>
     </div>
 
-    <!-- NOVO: QUANTIDADE DE TNT -->
     <div class="panel">
         <h2>💣 Quantidade de TNT</h2>
-
         <div class="tnt-selector">
             <label for="tntStacks">Stacks de TNT a lançar (máximo 9)</label>
-            <input
-                type="number"
-                id="tntStacks"
-                min="1"
-                max="9"
-                step="1"
-                value="1"
-            >
+            <input type="number" id="tntStacks" min="1" max="9" step="1" value="1">
         </div>
-
         <div class="info">
             Cada stack contém 64 TNT.<br>
-            O mecanismo lança 1 TNT a cada 2 ticks.
-            O tempo de lançamento é calculado automaticamente.
+            Tempo medido experimentalmente: aproximadamente 14 segundos por stack.
         </div>
     </div>
 
@@ -385,10 +324,7 @@ td {
             <span class="result-value" id="directionZ">-</span>
         </div>
 
-        <!-- NOVO: TEMPO DE LANÇAMENTO DA TNT -->
-        <h2 style="margin-top:25px">
-            ⏱️ Tempo de preparação
-        </h2>
+        <h2 style="margin-top:25px">⏱️ Tempo de preparação</h2>
 
         <div class="axis-card">
             <div class="result-row">
@@ -402,7 +338,12 @@ td {
             </div>
 
             <div class="result-row">
-                <span>Tempo de carga das Wind Charges:</span>
+                <span>Tempo para lançar todas as Wind Charges:</span>
+                <strong class="result-value highlight" id="windLaunchTime">-</strong>
+            </div>
+
+            <div class="result-row">
+                <span>Alimentação adicional dos Hoppers:</span>
                 <strong class="result-value" id="windLoadingTime">-</strong>
             </div>
 
@@ -414,155 +355,123 @@ td {
             <p class="stacks" id="waitingInfo"></p>
         </div>
 
-        <h2 style="margin-top:25px">
-            📦 Hoppers necessários
-        </h2>
-
+        <h2 style="margin-top:25px">📦 Hoppers necessários</h2>
         <div class="total" id="totalHoppers">-</div>
-
         <p class="stacks" id="hopperInfo"></p>
 
-        <h2 style="margin-top:25px">
-            💣 Distribuição de Wind Charges
-        </h2>
+        <h2 style="margin-top:25px">💣 Distribuição de Wind Charges</h2>
 
         <div class="axis-card">
-
-            <div class="axis-title axis-x">
-                🔵 Dispensador X
-            </div>
+            <div class="axis-title axis-x">🔵 Dispensador X</div>
 
             <div class="result-row">
                 <span>Distância X:</span>
                 <span class="result-value" id="distanceX">-</span>
             </div>
-
             <div class="result-row">
                 <span>Wind Charges X:</span>
                 <span class="result-value highlight" id="chargesX">-</span>
             </div>
-
             <div class="result-row">
                 <span>Stacks X:</span>
                 <span class="result-value" id="stacksX">-</span>
             </div>
-
             <div class="result-row">
                 <span>Hoppers X:</span>
                 <span class="result-value highlight" id="hoppersX">-</span>
             </div>
-
             <div class="result-row">
-                <span>Tempo de alimentação X:</span>
+                <span>Tempo de lançamento X:</span>
                 <span class="result-value" id="timeX">-</span>
             </div>
-
+            <div class="result-row">
+                <span>Alimentação adicional X:</span>
+                <span class="result-value" id="feedingX">-</span>
+            </div>
             <div class="result-row">
                 <span>Alcance previsto X:</span>
                 <span class="result-value" id="rangeX">-</span>
             </div>
-
         </div>
 
         <div class="axis-card">
-
-            <div class="axis-title axis-z">
-                🟠 Dispensador Z
-            </div>
+            <div class="axis-title axis-z">🟠 Dispensador Z</div>
 
             <div class="result-row">
                 <span>Distância Z:</span>
                 <span class="result-value" id="distanceZ">-</span>
             </div>
-
             <div class="result-row">
                 <span>Wind Charges Z:</span>
                 <span class="result-value highlight" id="chargesZ">-</span>
             </div>
-
             <div class="result-row">
                 <span>Stacks Z:</span>
                 <span class="result-value" id="stacksZ">-</span>
             </div>
-
             <div class="result-row">
                 <span>Hoppers Z:</span>
                 <span class="result-value highlight" id="hoppersZ">-</span>
             </div>
-
             <div class="result-row">
-                <span>Tempo de alimentação Z:</span>
+                <span>Tempo de lançamento Z:</span>
                 <span class="result-value" id="timeZ">-</span>
             </div>
-
+            <div class="result-row">
+                <span>Alimentação adicional Z:</span>
+                <span class="result-value" id="feedingZ">-</span>
+            </div>
             <div class="result-row">
                 <span>Alcance previsto Z:</span>
                 <span class="result-value" id="rangeZ">-</span>
             </div>
-
         </div>
 
         <div class="axis-card">
-
             <h2>📦 Totais</h2>
 
             <div class="result-row">
                 <strong>Total de Hoppers:</strong>
                 <strong class="result-value highlight" id="totalHoppersResult">-</strong>
             </div>
-
             <div class="result-row">
                 <strong>Total de Wind Charges:</strong>
                 <strong class="result-value highlight" id="totalCharges">-</strong>
             </div>
-
             <div class="result-row">
                 <strong>Total de stacks:</strong>
                 <strong class="result-value" id="totalStacks">-</strong>
             </div>
-
             <div class="result-row">
-                <strong>Tempo de carga Wind Charges:</strong>
+                <strong>Tempo de lançamento Wind Charges:</strong>
                 <strong class="result-value" id="totalTime">-</strong>
             </div>
-
         </div>
 
-        <h2 style="text-align:center;margin-top:25px">
-            🌀 Motion estimado
-        </h2>
+        <h2 style="text-align:center;margin-top:25px">🌀 Motion estimado</h2>
 
         <div class="result-row">
             <span>Motion X:</span>
             <span class="result-value axis-x" id="motionX">-</span>
         </div>
-
         <div class="result-row">
             <span>Motion Y:</span>
             <span class="result-value" id="motionY">-</span>
         </div>
-
         <div class="result-row">
             <span>Motion Z:</span>
             <span class="result-value axis-z" id="motionZ">-</span>
         </div>
 
-        <h2 style="text-align:center;margin-top:25px">
-            📏 Alcance horizontal previsto
-        </h2>
-
+        <h2 style="text-align:center;margin-top:25px">📏 Alcance horizontal previsto</h2>
         <div class="total" id="range">-</div>
-
         <p class="stacks" id="rangeInfo"></p>
 
         <div class="success" id="measuredInfo" style="display:none"></div>
-
         <div class="warning" id="warning"></div>
-
     </div>
 
     <div class="panel">
-
         <h2>📈 Calibração experimental</h2>
 
         <div class="table-wrap">
@@ -574,7 +483,6 @@ td {
                         <th>Eixo</th>
                     </tr>
                 </thead>
-
                 <tbody>
                     <tr><td>64</td><td>636</td><td>Z</td></tr>
                     <tr><td>64</td><td>637</td><td>X</td></tr>
@@ -594,33 +502,20 @@ td {
         <div class="info">
             <strong>Modelo experimental atualizado:</strong><br>
             Distância = 9,9172 × Wind Charges + 0,13<br><br>
-
-            Wind Charges necessárias = distância pretendida
-            dividida por 9,9172, arredondada para cima.<br><br>
-
-            Capacidade de cada dispensador: 576 Wind Charges
-            (9 stacks).<br><br>
-
-            Cada Hopper adicional: 320 Wind Charges
-            (5 stacks).<br><br>
-
-            Os eixos X e Z utilizam o mesmo modelo experimental,
-            calculado independentemente.<br><br>
-
-            As medições abaixo de 320 cargas foram feitas no eixo Z.
-            O eixo X foi inicialmente comparado com 64 cargas.
+            Wind Charges necessárias = distância pretendida dividida por 9,9172, arredondada para cima.<br><br>
+            Capacidade de cada dispensador: 576 Wind Charges (9 stacks).<br><br>
+            Cada Hopper adicional: 320 Wind Charges (5 stacks).<br><br>
+            Os eixos X e Z utilizam o mesmo modelo experimental, calculado independentemente.<br><br>
+            Tempo medido: aproximadamente 14 segundos por stack de TNT e Wind Charges (estimativa).
         </div>
-
     </div>
 
     <div class="footer">
         Sistema Orbital Triziclo Cannon · Experimental
     </div>
-
 </div>
 
 <script>
-
 // ========================================
 // CONSTANTES EXPERIMENTAIS
 // ========================================
@@ -633,18 +528,15 @@ const CHARGES_PER_HOPPER = 320;
 
 const HOPPER_RATE = 2.5;
 
-// Lançamento de TNT:
-// 1 TNT a cada 2 ticks.
-// Minecraft: 20 ticks por segundo.
-const TNT_TICKS_PER_ITEM = 2;
-const TICKS_PER_SECOND = 20;
 const TNT_PER_STACK = 64;
+
+// Medição real: 14 segundos por stack.
+const SECONDS_PER_STACK = 14;
 
 // Motion aproximado.
 const MOTION_Z_PER_HOPPER = 216.15;
 const MOTION_Y_PER_HOPPER = -54.11;
 
-// Medições reais de alcance no eixo Z.
 const measuredRanges = {
     64: 636,
     128: 1269,
@@ -669,10 +561,7 @@ function fmt(value) {
 }
 
 function formatTime(seconds) {
-
-    if (seconds <= 0) {
-        return "0 s";
-    }
+    if (seconds <= 0) return "0 s";
 
     const rounded = Math.round(seconds * 10) / 10;
     const minutes = Math.floor(rounded / 60);
@@ -686,16 +575,19 @@ function formatTime(seconds) {
 }
 
 // ========================================
-// TEMPO DE LANÇAMENTO DA TNT
+// TEMPO DE LANÇAMENTO TNT
 // ========================================
 
 function calculateTNTLaunchTime(stacks) {
+    return stacks * SECONDS_PER_STACK;
+}
 
-    const totalTNT = stacks * TNT_PER_STACK;
+// ========================================
+// TEMPO DE LANÇAMENTO WIND CHARGES
+// ========================================
 
-    const totalTicks = totalTNT * TNT_TICKS_PER_ITEM;
-
-    return totalTicks / TICKS_PER_SECOND;
+function calculateWindLaunchTime(charges) {
+    return (charges / 64) * SECONDS_PER_STACK;
 }
 
 // ========================================
@@ -703,31 +595,20 @@ function calculateTNTLaunchTime(stacks) {
 // ========================================
 
 function calculateHoppers(charges) {
-
-    if (charges <= DISPENSER_CAPACITY) {
-        return 0;
-    }
+    if (charges <= DISPENSER_CAPACITY) return 0;
 
     const extraCharges = charges - DISPENSER_CAPACITY;
-
     return Math.ceil(extraCharges / CHARGES_PER_HOPPER);
 }
 
 // ========================================
-// TEMPO DE ALIMENTAÇÃO
+// TEMPO DE ALIMENTAÇÃO ADICIONAL
 // ========================================
 
 function calculateLoadingTime(charges, hoppers) {
+    if (hoppers === 0) return 0;
 
-    if (hoppers === 0) {
-        return 0;
-    }
-
-    const extraCharges = Math.max(
-        0,
-        charges - DISPENSER_CAPACITY
-    );
-
+    const extraCharges = Math.max(0, charges - DISPENSER_CAPACITY);
     const throughput = hoppers * HOPPER_RATE;
 
     return extraCharges / throughput;
@@ -738,45 +619,40 @@ function calculateLoadingTime(charges, hoppers) {
 // ========================================
 
 function calculateAxis(axisDistance) {
-
     if (axisDistance === 0) {
         return {
             units: 0,
             charges: 0,
             stacks: 0,
             hoppers: 0,
-            time: 0,
+            launchTime: 0,
+            feedingTime: 0,
             range: 0
         };
     }
 
     const rawCharges =
-        (axisDistance - RANGE_INTERCEPT) /
-        RANGE_PER_CHARGE;
+        (axisDistance - RANGE_INTERCEPT) / RANGE_PER_CHARGE;
 
-    const charges = Math.max(
-        1,
-        Math.ceil(rawCharges)
-    );
+    const charges = Math.max(1, Math.ceil(rawCharges));
 
     const units = charges / CHARGES_PER_HOPPER;
-
     const stacks = charges / 64;
-
     const hoppers = calculateHoppers(charges);
 
-    const time = calculateLoadingTime(charges, hoppers);
+    const launchTime = calculateWindLaunchTime(charges);
+    const feedingTime = calculateLoadingTime(charges, hoppers);
 
     const range =
-        RANGE_PER_CHARGE * charges +
-        RANGE_INTERCEPT;
+        RANGE_PER_CHARGE * charges + RANGE_INTERCEPT;
 
     return {
         units,
         charges,
         stacks,
         hoppers,
-        time,
+        launchTime,
+        feedingTime,
         range
     };
 }
@@ -786,7 +662,6 @@ function calculateAxis(axisDistance) {
 // ========================================
 
 function calculate() {
-
     const cx = Number(document.getElementById("cannonX").value);
     const cy = Number(document.getElementById("cannonY").value);
     const cz = Number(document.getElementById("cannonZ").value);
@@ -795,9 +670,7 @@ function calculate() {
     const ty = Number(document.getElementById("targetY").value);
     const tz = Number(document.getElementById("targetZ").value);
 
-    const tntStacksInput =
-        document.getElementById("tntStacks");
-
+    const tntStacksInput = document.getElementById("tntStacks");
     const tntStacks = Number(tntStacksInput.value);
 
     const values = [cx, cy, cz, tx, ty, tz];
@@ -807,17 +680,11 @@ function calculate() {
         return;
     }
 
-    if (
-        !Number.isInteger(tntStacks) ||
-        tntStacks < 1 ||
-        tntStacks > 9
-    ) {
+    if (!Number.isInteger(tntStacks) || tntStacks < 1 || tntStacks > 9) {
         alert("A quantidade de TNT deve estar entre 1 e 9 stacks.");
         tntStacksInput.focus();
         return;
     }
-
-    // Diferenças de coordenadas.
 
     const dx = tx - cx;
     const dy = ty - cy;
@@ -833,8 +700,6 @@ function calculate() {
         return;
     }
 
-    // Cada dispensador calcula a sua própria distância.
-
     const axisX = calculateAxis(absX);
     const axisZ = calculateAxis(absZ);
 
@@ -844,19 +709,22 @@ function calculate() {
 
     const totalTNT = tntStacks * TNT_PER_STACK;
 
-    const tntLaunchTime =
-        calculateTNTLaunchTime(tntStacks);
-
-    const timeX = axisX.time;
-    const timeZ = axisZ.time;
+    const tntLaunchTime = calculateTNTLaunchTime(tntStacks);
 
     // Os dois dispensadores trabalham em paralelo.
-    const totalLoadingTime = Math.max(timeX, timeZ);
+    const totalWindLaunchTime = Math.max(
+        axisX.launchTime,
+        axisZ.launchTime
+    );
 
-    // Primeiro lança toda a TNT no Lazy Chunk.
-    // Depois carrega as Wind Charges.
-    const totalWaitTime =
-        tntLaunchTime + totalLoadingTime;
+    // Alimentação adicional dos Hoppers, também em paralelo.
+    const totalLoadingTime = Math.max(
+        axisX.feedingTime,
+        axisZ.feedingTime
+    );
+
+    // A sequência prevista é: TNT primeiro, Wind Charges depois.
+    const totalWaitTime = tntLaunchTime + totalWindLaunchTime;
 
     // ========================================
     // TOTAIS
@@ -872,9 +740,7 @@ function calculate() {
     const hoppersZ = axisZ.hoppers;
 
     const totalHoppers = hoppersX + hoppersZ;
-
     const totalCharges = chargesX + chargesZ;
-
     const totalStacks = totalCharges / 64;
 
     // ========================================
@@ -896,18 +762,13 @@ function calculate() {
     // ========================================
 
     const motionX =
-        MOTION_Z_PER_HOPPER *
-        axisX.units *
-        Math.sign(dx);
+        MOTION_Z_PER_HOPPER * axisX.units * Math.sign(dx);
 
     const motionZ =
-        MOTION_Z_PER_HOPPER *
-        axisZ.units *
-        Math.sign(dz);
+        MOTION_Z_PER_HOPPER * axisZ.units * Math.sign(dz);
 
     const motionY =
-        MOTION_Y_PER_HOPPER *
-        Math.max(axisX.units, axisZ.units);
+        MOTION_Y_PER_HOPPER * Math.max(axisX.units, axisZ.units);
 
     // ========================================
     // RESULTADOS GERAIS
@@ -939,6 +800,9 @@ function calculate() {
     document.getElementById("tntLaunchTime").textContent =
         formatTime(tntLaunchTime);
 
+    document.getElementById("windLaunchTime").textContent =
+        formatTime(totalWindLaunchTime);
+
     document.getElementById("windLoadingTime").textContent =
         formatTime(totalLoadingTime);
 
@@ -948,8 +812,9 @@ function calculate() {
     document.getElementById("waitingInfo").textContent =
         "Sequência: lançamento das " + totalTNT +
         " TNT (" + formatTime(tntLaunchTime) +
-        ") + carga das Wind Charges (" +
-        formatTime(totalLoadingTime) + ").";
+        ") + lançamento das Wind Charges (" +
+        formatTime(totalWindLaunchTime) +
+        "). Os dispensadores X e Z trabalham em paralelo.";
 
     // ========================================
     // EIXO X
@@ -968,7 +833,10 @@ function calculate() {
         hoppersX + " Hoppers";
 
     document.getElementById("timeX").textContent =
-        formatTime(timeX);
+        formatTime(axisX.launchTime);
+
+    document.getElementById("feedingX").textContent =
+        formatTime(axisX.feedingTime);
 
     document.getElementById("rangeX").textContent =
         fmt(predictedRangeX) + " blocos";
@@ -990,7 +858,10 @@ function calculate() {
         hoppersZ + " Hoppers";
 
     document.getElementById("timeZ").textContent =
-        formatTime(timeZ);
+        formatTime(axisZ.launchTime);
+
+    document.getElementById("feedingZ").textContent =
+        formatTime(axisZ.feedingTime);
 
     document.getElementById("rangeZ").textContent =
         fmt(predictedRangeZ) + " blocos";
@@ -1006,9 +877,7 @@ function calculate() {
         totalHoppers + " Hoppers";
 
     document.getElementById("hopperInfo").textContent =
-        "X: " + hoppersX +
-        " Hoppers | Z: " + hoppersZ +
-        " Hoppers";
+        "X: " + hoppersX + " Hoppers | Z: " + hoppersZ + " Hoppers";
 
     document.getElementById("totalCharges").textContent =
         fmt(totalCharges);
@@ -1017,20 +886,15 @@ function calculate() {
         fmt(totalStacks);
 
     document.getElementById("totalTime").textContent =
-        formatTime(totalLoadingTime);
+        formatTime(totalWindLaunchTime);
 
     // ========================================
     // MOTION
     // ========================================
 
-    document.getElementById("motionX").textContent =
-        fmt(motionX);
-
-    document.getElementById("motionY").textContent =
-        fmt(motionY);
-
-    document.getElementById("motionZ").textContent =
-        fmt(motionZ);
+    document.getElementById("motionX").textContent = fmt(motionX);
+    document.getElementById("motionY").textContent = fmt(motionY);
+    document.getElementById("motionZ").textContent = fmt(motionZ);
 
     // ========================================
     // ALCANCE HORIZONTAL
@@ -1042,45 +906,27 @@ function calculate() {
     document.getElementById("rangeInfo").textContent =
         "Alcance X: " + fmt(predictedRangeX) +
         " | Alcance Z: " + fmt(predictedRangeZ) +
-        " | Margem teórica: " + fmt(margin) +
-        " blocos.";
+        " | Margem teórica: " + fmt(margin) + " blocos.";
 
     // ========================================
     // COMPARAÇÃO COM MEDIÇÕES REAIS
     // ========================================
 
-    const measuredInfo =
-        document.getElementById("measuredInfo");
+    const measuredInfo = document.getElementById("measuredInfo");
 
-    if (
-        absX === 0 &&
-        measuredRanges[chargesZ] !== undefined
-    ) {
-
+    if (absX === 0 && measuredRanges[chargesZ] !== undefined) {
         measuredInfo.style.display = "block";
-
         measuredInfo.textContent =
             "Medição real no eixo Z: " +
             fmt(measuredRanges[chargesZ]) +
             " blocos com " + chargesZ + " Wind Charges.";
-
-    } else if (
-        absZ === 0 &&
-        measuredRanges[chargesX] !== undefined
-    ) {
-
+    } else if (absZ === 0 && measuredRanges[chargesX] !== undefined) {
         measuredInfo.style.display = "block";
-
         measuredInfo.textContent =
-            "Medição real no eixo Z usada como referência " +
-            "para o eixo X: " +
-            fmt(measuredRanges[chargesX]) +
-            " blocos.";
-
+            "Medição real no eixo Z usada como referência para o eixo X: " +
+            fmt(measuredRanges[chargesX]) + " blocos.";
     } else {
-
         measuredInfo.style.display = "none";
-
     }
 
     // ========================================
@@ -1090,21 +936,15 @@ function calculate() {
     const warnings = [];
 
     if (dx !== 0 && dz !== 0) {
-        warnings.push(
-            "O alcance diagonal combinado é uma estimativa."
-        );
+        warnings.push("O alcance diagonal combinado é uma estimativa.");
     }
 
     if (dy !== 0) {
-        warnings.push(
-            "A diferença de altura não está incluída na calibração."
-        );
+        warnings.push("A diferença de altura não está incluída na calibração.");
     }
 
     if (dx < 0 || dz < 0) {
-        warnings.push(
-            "O sentido negativo dos eixos ainda não foi calibrado."
-        );
+        warnings.push("O sentido negativo dos eixos ainda não foi calibrado.");
     }
 
     warnings.push(
@@ -1116,16 +956,15 @@ function calculate() {
     );
 
     warnings.push(
-        "O tempo de lançamento da TNT considera 1 TNT a cada 2 ticks."
+        "O tempo de lançamento usa 14 segundos por stack, com base na medição experimental da TNT. Para Wind Charges, este valor é uma estimativa."
     );
 
     warnings.push(
-        "O tempo de alimentação considera 2,5 Wind Charges por segundo e por Hopper."
+        "O tempo de alimentação adicional considera 2,5 Wind Charges por segundo e por Hopper; é apresentado separadamente e não é somado ao tempo total."
     );
 
     document.getElementById("warning").textContent =
         warnings.join(" ");
-
 }
 
 // ========================================
@@ -1137,7 +976,6 @@ document.querySelectorAll("input").forEach(input => {
 });
 
 calculate();
-
 </script>
 
 </body>
