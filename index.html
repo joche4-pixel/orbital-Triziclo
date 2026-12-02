@@ -100,6 +100,16 @@ input:focus {
     border-color: #ff9d36;
 }
 
+.tnt-selector {
+    max-width: 250px;
+}
+
+.tnt-selector input {
+    font-size: 20px;
+    font-weight: bold;
+    color: #ffad42;
+}
+
 button {
     width: 100%;
     padding: 15px;
@@ -324,6 +334,29 @@ td {
         </div>
     </div>
 
+    <!-- NOVO: QUANTIDADE DE TNT -->
+    <div class="panel">
+        <h2>💣 Quantidade de TNT</h2>
+
+        <div class="tnt-selector">
+            <label for="tntStacks">Stacks de TNT a lançar (máximo 9)</label>
+            <input
+                type="number"
+                id="tntStacks"
+                min="1"
+                max="9"
+                step="1"
+                value="1"
+            >
+        </div>
+
+        <div class="info">
+            Cada stack contém 64 TNT.<br>
+            O mecanismo lança 1 TNT a cada 2 ticks.
+            O tempo de lançamento é calculado automaticamente.
+        </div>
+    </div>
+
     <button type="button" onclick="calculate()">
         🚀 CALCULAR DISPARO
     </button>
@@ -350,6 +383,35 @@ td {
         <div class="result-row">
             <span>Direção Z:</span>
             <span class="result-value" id="directionZ">-</span>
+        </div>
+
+        <!-- NOVO: TEMPO DE LANÇAMENTO DA TNT -->
+        <h2 style="margin-top:25px">
+            ⏱️ Tempo de preparação
+        </h2>
+
+        <div class="axis-card">
+            <div class="result-row">
+                <span>Quantidade de TNT:</span>
+                <strong class="result-value" id="tntCount">-</strong>
+            </div>
+
+            <div class="result-row">
+                <span>Tempo para lançar toda a TNT:</span>
+                <strong class="result-value highlight" id="tntLaunchTime">-</strong>
+            </div>
+
+            <div class="result-row">
+                <span>Tempo de carga das Wind Charges:</span>
+                <strong class="result-value" id="windLoadingTime">-</strong>
+            </div>
+
+            <div class="result-row">
+                <strong>Tempo total de espera:</strong>
+                <strong class="result-value highlight" id="totalWaitTime">-</strong>
+            </div>
+
+            <p class="stacks" id="waitingInfo"></p>
         </div>
 
         <h2 style="margin-top:25px">
@@ -460,13 +522,13 @@ td {
             </div>
 
             <div class="result-row">
-                <strong>Tempo total:</strong>
-                <strong class="result-value highlight" id="totalTime">-</strong>
+                <strong>Tempo de carga Wind Charges:</strong>
+                <strong class="result-value" id="totalTime">-</strong>
             </div>
 
         </div>
 
-        <h2 style="margin-top:25px">
+        <h2 style="text-align:center;margin-top:25px">
             🌀 Motion estimado
         </h2>
 
@@ -563,7 +625,6 @@ td {
 // CONSTANTES EXPERIMENTAIS
 // ========================================
 
-// Nova calibração baseada nas medições de 64 a 320 cargas.
 const RANGE_PER_CHARGE = 9.9172;
 const RANGE_INTERCEPT = 0.13;
 
@@ -572,8 +633,14 @@ const CHARGES_PER_HOPPER = 320;
 
 const HOPPER_RATE = 2.5;
 
-// Motion antigo convertido para unidades de 320 cargas.
-// Continua a ser uma estimativa, não uma calibração nova.
+// Lançamento de TNT:
+// 1 TNT a cada 2 ticks.
+// Minecraft: 20 ticks por segundo.
+const TNT_TICKS_PER_ITEM = 2;
+const TICKS_PER_SECOND = 20;
+const TNT_PER_STACK = 64;
+
+// Motion aproximado.
 const MOTION_Z_PER_HOPPER = 216.15;
 const MOTION_Y_PER_HOPPER = -54.11;
 
@@ -607,14 +674,28 @@ function formatTime(seconds) {
         return "0 s";
     }
 
-    const minutes = Math.floor(seconds / 60);
-    const remaining = Math.round(seconds % 60);
+    const rounded = Math.round(seconds * 10) / 10;
+    const minutes = Math.floor(rounded / 60);
+    const remaining = rounded - minutes * 60;
 
     if (minutes === 0) {
-        return remaining + " s";
+        return fmt(remaining) + " s";
     }
 
-    return minutes + " min " + remaining + " s";
+    return minutes + " min " + fmt(remaining) + " s";
+}
+
+// ========================================
+// TEMPO DE LANÇAMENTO DA TNT
+// ========================================
+
+function calculateTNTLaunchTime(stacks) {
+
+    const totalTNT = stacks * TNT_PER_STACK;
+
+    const totalTicks = totalTNT * TNT_TICKS_PER_ITEM;
+
+    return totalTicks / TICKS_PER_SECOND;
 }
 
 // ========================================
@@ -669,8 +750,6 @@ function calculateAxis(axisDistance) {
         };
     }
 
-    // Calcula primeiro as cargas de forma contínua.
-    // Só arredonda o número final de Wind Charges.
     const rawCharges =
         (axisDistance - RANGE_INTERCEPT) /
         RANGE_PER_CHARGE;
@@ -680,7 +759,6 @@ function calculateAxis(axisDistance) {
         Math.ceil(rawCharges)
     );
 
-    // Uma unidade de Motion corresponde a 320 cargas.
     const units = charges / CHARGES_PER_HOPPER;
 
     const stacks = charges / 64;
@@ -689,7 +767,6 @@ function calculateAxis(axisDistance) {
 
     const time = calculateLoadingTime(charges, hoppers);
 
-    // Alcance previsto com a quantidade inteira de cargas.
     const range =
         RANGE_PER_CHARGE * charges +
         RANGE_INTERCEPT;
@@ -718,10 +795,25 @@ function calculate() {
     const ty = Number(document.getElementById("targetY").value);
     const tz = Number(document.getElementById("targetZ").value);
 
+    const tntStacksInput =
+        document.getElementById("tntStacks");
+
+    const tntStacks = Number(tntStacksInput.value);
+
     const values = [cx, cy, cz, tx, ty, tz];
 
     if (!values.every(Number.isFinite)) {
         alert("Introduz coordenadas válidas.");
+        return;
+    }
+
+    if (
+        !Number.isInteger(tntStacks) ||
+        tntStacks < 1 ||
+        tntStacks > 9
+    ) {
+        alert("A quantidade de TNT deve estar entre 1 e 9 stacks.");
+        tntStacksInput.focus();
         return;
     }
 
@@ -747,6 +839,26 @@ function calculate() {
     const axisZ = calculateAxis(absZ);
 
     // ========================================
+    // TEMPOS DE PREPARAÇÃO
+    // ========================================
+
+    const totalTNT = tntStacks * TNT_PER_STACK;
+
+    const tntLaunchTime =
+        calculateTNTLaunchTime(tntStacks);
+
+    const timeX = axisX.time;
+    const timeZ = axisZ.time;
+
+    // Os dois dispensadores trabalham em paralelo.
+    const totalLoadingTime = Math.max(timeX, timeZ);
+
+    // Primeiro lança toda a TNT no Lazy Chunk.
+    // Depois carrega as Wind Charges.
+    const totalWaitTime =
+        tntLaunchTime + totalLoadingTime;
+
+    // ========================================
     // TOTAIS
     // ========================================
 
@@ -764,12 +876,6 @@ function calculate() {
     const totalCharges = chargesX + chargesZ;
 
     const totalStacks = totalCharges / 64;
-
-    const timeX = axisX.time;
-    const timeZ = axisZ.time;
-
-    // Os dois dispensadores trabalham em paralelo.
-    const totalLoadingTime = Math.max(timeX, timeZ);
 
     // ========================================
     // ALCANCE
@@ -822,6 +928,28 @@ function calculate() {
         dz > 0 ? "Z positivo ↓" :
         dz < 0 ? "↑ Z negativo" :
         "Sem deslocamento em Z";
+
+    // ========================================
+    // TEMPOS DE PREPARAÇÃO
+    // ========================================
+
+    document.getElementById("tntCount").textContent =
+        totalTNT + " TNT (" + tntStacks + " stacks)";
+
+    document.getElementById("tntLaunchTime").textContent =
+        formatTime(tntLaunchTime);
+
+    document.getElementById("windLoadingTime").textContent =
+        formatTime(totalLoadingTime);
+
+    document.getElementById("totalWaitTime").textContent =
+        formatTime(totalWaitTime);
+
+    document.getElementById("waitingInfo").textContent =
+        "Sequência: lançamento das " + totalTNT +
+        " TNT (" + formatTime(tntLaunchTime) +
+        ") + carga das Wind Charges (" +
+        formatTime(totalLoadingTime) + ").";
 
     // ========================================
     // EIXO X
@@ -934,8 +1062,7 @@ function calculate() {
         measuredInfo.textContent =
             "Medição real no eixo Z: " +
             fmt(measuredRanges[chargesZ]) +
-            " blocos com " + chargesZ +
-            " Wind Charges.";
+            " blocos com " + chargesZ + " Wind Charges.";
 
     } else if (
         absZ === 0 &&
@@ -989,7 +1116,11 @@ function calculate() {
     );
 
     warnings.push(
-        "O tempo é teórico: considera 2,5 cargas/s por Hopper."
+        "O tempo de lançamento da TNT considera 1 TNT a cada 2 ticks."
+    );
+
+    warnings.push(
+        "O tempo de alimentação considera 2,5 Wind Charges por segundo e por Hopper."
     );
 
     document.getElementById("warning").textContent =
