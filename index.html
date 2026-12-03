@@ -4,231 +4,124 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Orbital Triziclo TNT Calculator</title>
-<link rel="icon" type="image/png" href="tung.png">
+<title>Orbital Triziclo TNT Calculator 2.0</title>
+<link rel="icon" type="image/jpeg" href="TNT.jpg">
 
 <style>
-* { box-sizing: border-box; }
-
-body {
-    margin: 0;
-    padding: 30px 15px;
-    background: #10131c;
-    color: #fff;
-    font-family: Arial, sans-serif;
+*{box-sizing:border-box}
+body{
+    margin:0;
+    padding:30px 15px;
+    background:radial-gradient(circle at top,#29202a,#10131c 65%);
+    color:#f4f4f4;
+    font-family:Arial,sans-serif;
 }
-
-.container { max-width: 850px; margin: auto; }
-
-.header {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
+.container{max-width:950px;margin:auto}
+header{text-align:center;margin-bottom:30px}
+header img{width:105px;max-height:105px;object-fit:contain}
+h1{color:#ff8b32;font-size:clamp(25px,5vw,39px);margin:10px 0}
+.subtitle{color:#aaa}
+.card{
+    background:#1b202b;
+    border:1px solid #343b49;
+    border-radius:15px;
+    padding:22px;
+    margin-bottom:18px;
+    box-shadow:0 8px 25px #0003;
 }
-
-.header img {
-    width: 48px;
-    height: 48px;
-    object-fit: contain;
+h2{font-size:19px;color:#ff9b48;margin:0 0 17px}
+.coords{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
 }
-
-h1 {
-    text-align: center;
-    color: #ff9d36;
-    font-size: 24px;
+label{display:block;color:#bbb;font-size:13px;margin-bottom:7px}
+input{
+    width:100%;
+    padding:13px;
+    background:#111620;
+    border:1px solid #424b5c;
+    border-radius:8px;
+    color:white;
+    font-size:16px;
+    outline:none;
 }
-
-.subtitle {
-    text-align: center;
-    color: #aab0c0;
-    margin-bottom: 25px;
+input:focus{border-color:#ff8b32}
+button{
+    width:100%;
+    border:0;
+    border-radius:9px;
+    padding:15px;
+    background:linear-gradient(90deg,#ff7626,#ffae45);
+    color:#171717;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:18px;
 }
-
-.skin {
-    display: block;
-    width: 125px;
-    margin: 20px auto;
-    image-rendering: pixelated;
+button:hover{filter:brightness(1.1)}
+.results{display:none}
+.big-result{
+    text-align:center;
+    padding:20px;
+    background:#29202a;
+    border:1px solid #754329;
+    border-radius:12px;
+    margin-bottom:15px;
 }
-
-.panel {
-    background: #1b2030;
-    border: 1px solid #30394f;
-    border-radius: 12px;
-    padding: 20px;
-    margin-bottom: 18px;
+.big-result strong{
+    display:block;
+    font-size:clamp(32px,7vw,48px);
+    color:#ff983d;
+    margin:8px 0;
 }
-
-h2 {
-    color: #ffae42;
-    font-size: 19px;
-    margin-top: 0;
+.big-result span{color:#bbb;font-size:13px}
+.stats{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
 }
-
-.coordinates {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
+.stat{
+    background:#111620;
+    border:1px solid #343b49;
+    padding:15px;
+    border-radius:10px;
 }
-
-label {
-    display: block;
-    color: #aab0c0;
-    font-size: 13px;
-    margin-bottom: 6px;
+.stat span{display:block;color:#999;font-size:12px;margin-bottom:8px}
+.stat strong{font-size:21px;color:#fff;overflow-wrap:anywhere}
+.axis{
+    background:#171c26;
+    padding:16px;
+    border-radius:10px;
+    margin-top:13px;
 }
-
-input {
-    width: 100%;
-    padding: 12px;
-    background: #101522;
-    border: 1px solid #39445d;
-    border-radius: 7px;
-    color: white;
-    font-size: 16px;
-    outline: none;
+.axis h3{margin:0 0 12px;color:#ff9b48}
+.axis-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
 }
-
-input:focus { border-color: #ff9d36; }
-
-.tnt-selector { max-width: 250px; }
-
-.tnt-selector input {
-    font-size: 20px;
-    font-weight: bold;
-    color: #ffad42;
+.note{
+    color:#b9b9b9;
+    font-size:13px;
+    line-height:1.6;
+    margin-top:14px;
 }
-
-button {
-    width: 100%;
-    padding: 15px;
-    background: linear-gradient(90deg, #ff812e, #ffb13b);
-    border: none;
-    border-radius: 8px;
-    color: #171717;
-    font-size: 17px;
-    font-weight: bold;
-    cursor: pointer;
-    margin: 5px 0 20px;
+.warning{
+    border-left:3px solid #ff9b48;
+    padding:10px 13px;
+    background:#30251f;
+    color:#e7c5a6;
+    font-size:13px;
+    line-height:1.5;
+    margin-top:15px;
+    border-radius:4px;
 }
-
-button:hover { filter: brightness(1.1); }
-
-.result-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 0;
-    border-bottom: 1px solid #30394f;
-}
-
-.result-row:last-child { border-bottom: none; }
-
-.result-value {
-    font-weight: bold;
-    text-align: right;
-    overflow-wrap: anywhere;
-}
-
-.highlight {
-    color: #ffad42;
-    font-size: 21px;
-}
-
-.total {
-    font-size: 31px;
-    color: #65e69a;
-    text-align: center;
-    margin: 15px 0;
-    font-weight: bold;
-}
-
-.stacks {
-    text-align: center;
-    color: #aab0c0;
-    line-height: 1.7;
-}
-
-.axis-card {
-    background: #151c2b;
-    border: 1px solid #30394f;
-    border-radius: 9px;
-    padding: 15px;
-    margin-top: 12px;
-}
-
-.axis-title {
-    font-size: 18px;
-    font-weight: bold;
-    margin-bottom: 8px;
-}
-
-.axis-x { color: #60b8ff; }
-.axis-z { color: #ffad42; }
-
-.warning, .success, .info {
-    padding: 12px;
-    border-radius: 7px;
-    font-size: 13px;
-    line-height: 1.6;
-    margin-top: 15px;
-}
-
-.warning {
-    color: #ffbd66;
-    background: #302719;
-}
-
-.success {
-    color: #8df0b1;
-    background: #183326;
-}
-
-.info {
-    color: #aab0c0;
-    background: #151c2b;
-    border: 1px solid #30394f;
-}
-
-.table-wrap { overflow-x: auto; }
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13px;
-    min-width: 430px;
-}
-
-th, td {
-    padding: 11px 8px;
-    border-bottom: 1px solid #30394f;
-    text-align: center;
-}
-
-th {
-    color: #ffae42;
-    background: #151a27;
-}
-
-td { color: #e0e4ed; }
-
-.footer {
-    text-align: center;
-    color: #687187;
-    font-size: 12px;
-    margin-top: 25px;
-}
-
-@media (max-width: 450px) {
-    .coordinates { gap: 7px; }
-    input { padding: 10px 6px; }
-    .panel { padding: 15px; }
-    h1 { font-size: 19px; }
-    .header img { width: 35px; height: 35px; }
-    .result-row { font-size: 13px; }
+footer{text-align:center;color:#777;font-size:12px;margin:25px 0}
+@media(max-width:550px){
+    .coords{gap:7px}
+    .coords input{padding:10px 6px}
+    .stats{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -236,747 +129,225 @@ td { color: #e0e4ed; }
 <body>
 <div class="container">
 
-    <div class="header">
-        <img src="TNT.jpg" alt="TNT">
-        <h1>🚀 Orbital Triziclo TNT Calculator</h1>
-        <img src="TNT.jpg" alt="TNT">
-    </div>
+<header>
+    <img src="TNT.jpg" alt="TNT">
+    <h1>ORBITAL TRIZICLO</h1>
+    <div class="subtitle">TNT Calculator 2.0 · Powder Snow System</div>
+</header>
 
-    <p class="subtitle">
-        Calculadora experimental de alcance e distribuição de cargas
-    </p>
-
-    <img src="Triziclo_jum.png" alt="Skin Minecraft" class="skin">
-
-    <div class="panel">
-        <h2>📍 Posição do canhão</h2>
-        <div class="coordinates">
-            <div>
-                <label for="cannonX">X</label>
-                <input type="number" id="cannonX" value="0">
-            </div>
-            <div>
-                <label for="cannonY">Y</label>
-                <input type="number" id="cannonY" value="-60">
-            </div>
-            <div>
-                <label for="cannonZ">Z</label>
-                <input type="number" id="cannonZ" value="128">
-            </div>
-        </div>
-    </div>
-
-    <div class="panel">
-        <h2>🎯 Destino do disparo</h2>
-        <div class="coordinates">
-            <div>
-                <label for="targetX">X</label>
-                <input type="number" id="targetX" value="500">
-            </div>
-            <div>
-                <label for="targetY">Y</label>
-                <input type="number" id="targetY" value="-60">
-            </div>
-            <div>
-                <label for="targetZ">Z</label>
-                <input type="number" id="targetZ" value="500">
-            </div>
-        </div>
-    </div>
-
-    <div class="panel">
-        <h2>💣 Quantidade de TNT</h2>
-        <div class="tnt-selector">
-            <label for="tntStacks">Stacks de TNT a lançar (máximo 9)</label>
-            <input type="number" id="tntStacks" min="1" max="9" step="1" value="1">
-        </div>
-        <div class="info">
-            Cada stack contém 64 TNT.<br>
-            Tempo medido experimentalmente: aproximadamente 14 segundos por stack.
-        </div>
-    </div>
-
-    <button type="button" onclick="calculate()">
-        🚀 CALCULAR DISPARO
-    </button>
-
-    <div class="panel" id="result">
-
-        <h2>📊 Dados do disparo</h2>
-
-        <div class="result-row">
-            <span>Distância horizontal até ao destino:</span>
-            <span class="result-value highlight" id="distance">-</span>
-        </div>
-
-        <div class="result-row">
-            <span>Diferença de altura:</span>
-            <span class="result-value" id="vertical">-</span>
-        </div>
-
-        <div class="result-row">
-            <span>Direção X:</span>
-            <span class="result-value" id="directionX">-</span>
-        </div>
-
-        <div class="result-row">
-            <span>Direção Z:</span>
-            <span class="result-value" id="directionZ">-</span>
-        </div>
-
-        <h2 style="margin-top:25px">⏱️ Tempo de preparação</h2>
-
-        <div class="axis-card">
-            <div class="result-row">
-                <span>Quantidade de TNT:</span>
-                <strong class="result-value" id="tntCount">-</strong>
-            </div>
-
-            <div class="result-row">
-                <span>Tempo para lançar toda a TNT:</span>
-                <strong class="result-value highlight" id="tntLaunchTime">-</strong>
-            </div>
-
-            <div class="result-row">
-                <span>Tempo para lançar todas as Wind Charges:</span>
-                <strong class="result-value highlight" id="windLaunchTime">-</strong>
-            </div>
-
-            <div class="result-row">
-                <span>Alimentação adicional dos Hoppers:</span>
-                <strong class="result-value" id="windLoadingTime">-</strong>
-            </div>
-
-            <div class="result-row">
-                <strong>Tempo total de espera:</strong>
-                <strong class="result-value highlight" id="totalWaitTime">-</strong>
-            </div>
-
-            <p class="stacks" id="waitingInfo"></p>
-        </div>
-
-        <h2 style="margin-top:25px">📦 Hoppers necessários</h2>
-        <div class="total" id="totalHoppers">-</div>
-        <p class="stacks" id="hopperInfo"></p>
-
-        <h2 style="margin-top:25px">💣 Distribuição de Wind Charges</h2>
-
-        <div class="axis-card">
-            <div class="axis-title axis-x">🔵 Dispensador X</div>
-
-            <div class="result-row">
-                <span>Distância X:</span>
-                <span class="result-value" id="distanceX">-</span>
-            </div>
-            <div class="result-row">
-                <span>Wind Charges X:</span>
-                <span class="result-value highlight" id="chargesX">-</span>
-            </div>
-            <div class="result-row">
-                <span>Stacks X:</span>
-                <span class="result-value" id="stacksX">-</span>
-            </div>
-            <div class="result-row">
-                <span>Hoppers X:</span>
-                <span class="result-value highlight" id="hoppersX">-</span>
-            </div>
-            <div class="result-row">
-                <span>Tempo de lançamento X:</span>
-                <span class="result-value" id="timeX">-</span>
-            </div>
-            <div class="result-row">
-                <span>Alimentação adicional X:</span>
-                <span class="result-value" id="feedingX">-</span>
-            </div>
-            <div class="result-row">
-                <span>Alcance previsto X:</span>
-                <span class="result-value" id="rangeX">-</span>
-            </div>
-        </div>
-
-        <div class="axis-card">
-            <div class="axis-title axis-z">🟠 Dispensador Z</div>
-
-            <div class="result-row">
-                <span>Distância Z:</span>
-                <span class="result-value" id="distanceZ">-</span>
-            </div>
-            <div class="result-row">
-                <span>Wind Charges Z:</span>
-                <span class="result-value highlight" id="chargesZ">-</span>
-            </div>
-            <div class="result-row">
-                <span>Stacks Z:</span>
-                <span class="result-value" id="stacksZ">-</span>
-            </div>
-            <div class="result-row">
-                <span>Hoppers Z:</span>
-                <span class="result-value highlight" id="hoppersZ">-</span>
-            </div>
-            <div class="result-row">
-                <span>Tempo de lançamento Z:</span>
-                <span class="result-value" id="timeZ">-</span>
-            </div>
-            <div class="result-row">
-                <span>Alimentação adicional Z:</span>
-                <span class="result-value" id="feedingZ">-</span>
-            </div>
-            <div class="result-row">
-                <span>Alcance previsto Z:</span>
-                <span class="result-value" id="rangeZ">-</span>
-            </div>
-        </div>
-
-        <div class="axis-card">
-            <h2>📦 Totais</h2>
-
-            <div class="result-row">
-                <strong>Total de Hoppers:</strong>
-                <strong class="result-value highlight" id="totalHoppersResult">-</strong>
-            </div>
-            <div class="result-row">
-                <strong>Total de Wind Charges:</strong>
-                <strong class="result-value highlight" id="totalCharges">-</strong>
-            </div>
-            <div class="result-row">
-                <strong>Total de stacks:</strong>
-                <strong class="result-value" id="totalStacks">-</strong>
-            </div>
-            <div class="result-row">
-                <strong>Tempo de lançamento Wind Charges:</strong>
-                <strong class="result-value" id="totalTime">-</strong>
-            </div>
-        </div>
-
-        <h2 style="text-align:center;margin-top:25px">🌀 Motion estimado</h2>
-
-        <div class="result-row">
-            <span>Motion X:</span>
-            <span class="result-value axis-x" id="motionX">-</span>
-        </div>
-        <div class="result-row">
-            <span>Motion Y:</span>
-            <span class="result-value" id="motionY">-</span>
-        </div>
-        <div class="result-row">
-            <span>Motion Z:</span>
-            <span class="result-value axis-z" id="motionZ">-</span>
-        </div>
-
-        <h2 style="text-align:center;margin-top:25px">📏 Alcance horizontal previsto</h2>
-        <div class="total" id="range">-</div>
-        <p class="stacks" id="rangeInfo"></p>
-
-        <div class="success" id="measuredInfo" style="display:none"></div>
-        <div class="warning" id="warning"></div>
-    </div>
-
-    <div class="panel">
-        <h2>📈 Calibração experimental</h2>
-
-        <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Wind Charges</th>
-                        <th>Distância medida</th>
-                        <th>Eixo</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr><td>64</td><td>636</td><td>Z</td></tr>
-                    <tr><td>64</td><td>637</td><td>X</td></tr>
-                    <tr><td>128</td><td>1269</td><td>Z</td></tr>
-                    <tr><td>192</td><td>1904</td><td>Z</td></tr>
-                    <tr><td>256</td><td>2541</td><td>Z</td></tr>
-                    <tr><td>320</td><td>3174</td><td>Z</td></tr>
-                    <tr><td>640</td><td>6355</td><td>Z</td></tr>
-                    <tr><td>960</td><td>9536</td><td>Z</td></tr>
-                    <tr><td>1600</td><td>15216</td><td>Z</td></tr>
-                    <tr><td>2240</td><td>21641</td><td>Z</td></tr>
-                    <tr><td>3200</td><td>31761</td><td>Z</td></tr>
-                </tbody>
-            </table>
-        </div>
-
-        <div class="info">
-            <strong>Modelo experimental atualizado:</strong><br>
-            Distância = 9,9172 × Wind Charges + 0,13<br><br>
-            Wind Charges necessárias = distância pretendida dividida por 9,9172, arredondada para cima.<br><br>
-            Capacidade de cada dispensador: 576 Wind Charges (9 stacks).<br><br>
-            Cada Hopper adicional: 320 Wind Charges (5 stacks).<br><br>
-            Os eixos X e Z utilizam o mesmo modelo experimental, calculado independentemente.<br><br>
-            Tempo medido: aproximadamente 14 segundos por stack de TNT e Wind Charges (estimativa).
-        </div>
-    </div>
-
-    <div class="footer">
-        Sistema Orbital Triziclo Cannon · Experimental
+<div class="card">
+    <h2>📍 Coordenadas do canhão</h2>
+    <div class="coords">
+        <div><label>X</label><input id="cx" type="number" value="0"></div>
+        <div><label>Y</label><input id="cy" type="number" value="121"></div>
+        <div><label>Z</label><input id="cz" type="number" value="129"></div>
     </div>
 </div>
 
+<div class="card">
+    <h2>🎯 Coordenadas do destino</h2>
+    <div class="coords">
+        <div><label>X</label><input id="tx" type="number" value="0"></div>
+        <div><label>Y</label><input id="ty" type="number" value="121"></div>
+        <div><label>Z</label><input id="tz" type="number" value="1129"></div>
+    </div>
+    <button onclick="calculate()">CALCULAR DISPARO</button>
+</div>
+
+<div class="results" id="results">
+
+    <div class="big-result">
+        <span>DISTÂNCIA HORIZONTAL</span>
+        <strong id="distance">0</strong>
+        <span>blocos</span>
+    </div>
+
+    <div class="card">
+        <h2>📊 Resultado geral</h2>
+        <div class="stats">
+            <div class="stat">
+                <span>CARGAS TOTAIS</span>
+                <strong id="total">0</strong>
+            </div>
+            <div class="stat">
+                <span>STACKS TOTAIS</span>
+                <strong id="stacks">0</strong>
+            </div>
+            <div class="stat">
+                <span>DIFERENÇA DE ALTURA</span>
+                <strong id="height">0</strong>
+            </div>
+            <div class="stat">
+                <span>DIREÇÃO</span>
+                <strong id="direction">-</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>💣 Distribuição dos dispensadores</h2>
+
+        <div class="axis">
+            <h3>Dispensador X</h3>
+            <div class="axis-grid">
+                <div class="stat"><span>WIND CHARGES</span><strong id="chargesX">0</strong></div>
+                <div class="stat"><span>STACKS</span><strong id="stacksX">0</strong></div>
+                <div class="stat"><span>TOLVAS ADICIONAIS</span><strong id="hoppersX">0</strong></div>
+                <div class="stat"><span>TEMPO DE LANÇAMENTO</span><strong id="timeX">0</strong></div>
+            </div>
+        </div>
+
+        <div class="axis">
+            <h3>Dispensador Z</h3>
+            <div class="axis-grid">
+                <div class="stat"><span>WIND CHARGES</span><strong id="chargesZ">0</strong></div>
+                <div class="stat"><span>STACKS</span><strong id="stacksZ">0</strong></div>
+                <div class="stat"><span>TOLVAS ADICIONAIS</span><strong id="hoppersZ">0</strong></div>
+                <div class="stat"><span>TEMPO DE LANÇAMENTO</span><strong id="timeZ">0</strong></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>⏱️ Tempo estimado</h2>
+        <div class="stats">
+            <div class="stat">
+                <span>TEMPO DE LANÇAMENTO X/Z</span>
+                <strong id="launchTime">0</strong>
+            </div>
+            <div class="stat">
+                <span>TEMPO TOTAL ESTIMADO</span>
+                <strong id="totalTime">0</strong>
+            </div>
+        </div>
+        <p class="note">
+            Os tempos são estimativas baseadas em 14 segundos por stack.
+            Os dois eixos trabalham em paralelo.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>⚙️ Preparação do disparo</h2>
+        <div class="note">
+            1. Preparar as cargas nos dispensadores X e Z.<br>
+            2. Colocar a TNT no Lazy Chunk.<br>
+            3. Colocar Powder Snow dentro do bloco da TNT.<br>
+            4. Ativar o chunk através do Chunk Loader.<br>
+            5. Confirmar que o mecanismo está pronto antes do disparo.
+        </div>
+        <div class="warning">
+            A fórmula foi calibrada experimentalmente com cargas iguais nos eixos X e Z.
+            Para ângulos diferentes, a divisão proporcional é uma estimativa ainda não validada.
+        </div>
+    </div>
+</div>
+
+<footer>
+    ORBITAL TRIZICLO · EXPERIMENTAL CALCULATOR 2.0
+</footer>
+</div>
+
 <script>
-// ========================================
-// CONSTANTES EXPERIMENTAIS
-// ========================================
-
-const RANGE_PER_CHARGE = 9.9172;
-const RANGE_INTERCEPT = 0.13;
-
+const RANGE_PER_CHARGE = 0.477;
 const DISPENSER_CAPACITY = 576;
 const CHARGES_PER_HOPPER = 320;
-
 const HOPPER_RATE = 2.5;
-
 const TNT_PER_STACK = 64;
-
-// Medição real: 14 segundos por stack.
 const SECONDS_PER_STACK = 14;
 
-// Motion aproximado.
-const MOTION_Z_PER_HOPPER = 216.15;
-const MOTION_Y_PER_HOPPER = -54.11;
-
-const measuredRanges = {
-    64: 636,
-    128: 1269,
-    192: 1904,
-    256: 2541,
-    320: 3174,
-    640: 6355,
-    960: 9536,
-    1600: 15216,
-    2240: 21641,
-    3200: 31761
-};
-
-// ========================================
-// FORMATAÇÃO
-// ========================================
-
-function fmt(value) {
-    return value.toLocaleString("pt-PT", {
-        maximumFractionDigits: 2
-    });
+function getNumber(id){
+    return Number(document.getElementById(id).value) || 0;
 }
 
-function formatTime(seconds) {
-    if (seconds <= 0) return "0 s";
-
-    const rounded = Math.round(seconds * 10) / 10;
-    const minutes = Math.floor(rounded / 60);
-    const remaining = rounded - minutes * 60;
-
-    if (minutes === 0) {
-        return fmt(remaining) + " s";
-    }
-
-    return minutes + " min " + fmt(remaining) + " s";
+function formatNumber(value){
+    return Math.ceil(value).toLocaleString("pt-PT");
 }
 
-// ========================================
-// TEMPO DE LANÇAMENTO TNT
-// ========================================
-
-function calculateTNTLaunchTime(stacks) {
-    return stacks * SECONDS_PER_STACK;
+function formatTime(seconds){
+    if(!Number.isFinite(seconds)) return "—";
+    const mins = Math.floor(seconds/60);
+    const secs = Math.ceil(seconds%60);
+    if(mins === 0) return secs + " s";
+    return mins + " min " + secs + " s";
 }
 
-// ========================================
-// TEMPO DE LANÇAMENTO WIND CHARGES
-// ========================================
+function calculate(){
+    const cx=getNumber("cx");
+    const cy=getNumber("cy");
+    const cz=getNumber("cz");
+    const tx=getNumber("tx");
+    const ty=getNumber("ty");
+    const tz=getNumber("tz");
 
-function calculateWindLaunchTime(charges) {
-    return (charges / 64) * SECONDS_PER_STACK;
+    const dx=tx-cx;
+    const dz=tz-cz;
+    const dy=ty-cy;
+
+    const distance=Math.hypot(dx,dz);
+    const totalCharges=Math.ceil(distance/RANGE_PER_CHARGE);
+
+    let chargesX=0;
+    let chargesZ=0;
+
+    if(distance>0){
+        chargesX=Math.ceil(totalCharges*Math.abs(dx)/distance);
+        chargesZ=totalCharges-chargesX;
+    }
+
+    const stacksX=chargesX/TNT_PER_STACK;
+    const stacksZ=chargesZ/TNT_PER_STACK;
+    const totalStacks=totalCharges/TNT_PER_STACK;
+
+    function hopperCount(charges){
+        if(charges<=DISPENSER_CAPACITY) return 0;
+        return Math.ceil((charges-DISPENSER_CAPACITY)/CHARGES_PER_HOPPER);
+    }
+
+    const hoppersX=hopperCount(chargesX);
+    const hoppersZ=hopperCount(chargesZ);
+
+    const timeX=stacksX*SECONDS_PER_STACK;
+    const timeZ=stacksZ*SECONDS_PER_STACK;
+    const launchTime=Math.max(timeX,timeZ);
+
+    const feedX=hoppersX>0 ? chargesX/(hoppersX*HOPPER_RATE) : 0;
+    const feedZ=hoppersZ>0 ? chargesZ/(hoppersZ*HOPPER_RATE) : 0;
+    const feedTime=Math.max(feedX,feedZ);
+
+    const totalTime=launchTime+feedTime;
+
+    let direction;
+    if(dx===0 && dz===0) direction="Sem movimento";
+    else{
+        const xDir=dx>0?"+X":dx<0?"-X":"";
+        const zDir=dz>0?"+Z":dz<0?"-Z":"";
+        direction=[xDir,zDir].filter(Boolean).join(" / ");
+    }
+
+    document.getElementById("results").style.display="block";
+
+    document.getElementById("distance").textContent=distance.toLocaleString("pt-PT",{maximumFractionDigits:2});
+    document.getElementById("total").textContent=formatNumber(totalCharges);
+    document.getElementById("stacks").textContent=totalStacks.toLocaleString("pt-PT",{maximumFractionDigits:2});
+    document.getElementById("height").textContent=(dy>0?"+":"")+dy+" blocos";
+    document.getElementById("direction").textContent=direction;
+
+    document.getElementById("chargesX").textContent=formatNumber(chargesX);
+    document.getElementById("chargesZ").textContent=formatNumber(chargesZ);
+
+    document.getElementById("stacksX").textContent=stacksX.toLocaleString("pt-PT",{maximumFractionDigits:2});
+    document.getElementById("stacksZ").textContent=stacksZ.toLocaleString("pt-PT",{maximumFractionDigits:2});
+
+    document.getElementById("hoppersX").textContent=hoppersX;
+    document.getElementById("hoppersZ").textContent=hoppersZ;
+
+    document.getElementById("timeX").textContent=formatTime(timeX);
+    document.getElementById("timeZ").textContent=formatTime(timeZ);
+    document.getElementById("launchTime").textContent=formatTime(launchTime);
+    document.getElementById("totalTime").textContent=formatTime(totalTime);
+
+    document.getElementById("results").scrollIntoView({behavior:"smooth",block:"start"});
 }
-
-// ========================================
-// CÁLCULO DOS HOPPERS
-// ========================================
-
-function calculateHoppers(charges) {
-    if (charges <= DISPENSER_CAPACITY) return 0;
-
-    const extraCharges = charges - DISPENSER_CAPACITY;
-    return Math.ceil(extraCharges / CHARGES_PER_HOPPER);
-}
-
-// ========================================
-// TEMPO DE ALIMENTAÇÃO ADICIONAL
-// ========================================
-
-function calculateLoadingTime(charges, hoppers) {
-    if (hoppers === 0) return 0;
-
-    const extraCharges = Math.max(0, charges - DISPENSER_CAPACITY);
-    const throughput = hoppers * HOPPER_RATE;
-
-    return extraCharges / throughput;
-}
-
-// ========================================
-// CÁLCULO INDEPENDENTE DE CADA EIXO
-// ========================================
-
-function calculateAxis(axisDistance) {
-    if (axisDistance === 0) {
-        return {
-            units: 0,
-            charges: 0,
-            stacks: 0,
-            hoppers: 0,
-            launchTime: 0,
-            feedingTime: 0,
-            range: 0
-        };
-    }
-
-    const rawCharges =
-        (axisDistance - RANGE_INTERCEPT) / RANGE_PER_CHARGE;
-
-    const charges = Math.max(1, Math.ceil(rawCharges));
-
-    const units = charges / CHARGES_PER_HOPPER;
-    const stacks = charges / 64;
-    const hoppers = calculateHoppers(charges);
-
-    const launchTime = calculateWindLaunchTime(charges);
-    const feedingTime = calculateLoadingTime(charges, hoppers);
-
-    const range =
-        RANGE_PER_CHARGE * charges + RANGE_INTERCEPT;
-
-    return {
-        units,
-        charges,
-        stacks,
-        hoppers,
-        launchTime,
-        feedingTime,
-        range
-    };
-}
-
-// ========================================
-// CALCULADORA PRINCIPAL
-// ========================================
-
-function calculate() {
-    const cx = Number(document.getElementById("cannonX").value);
-    const cy = Number(document.getElementById("cannonY").value);
-    const cz = Number(document.getElementById("cannonZ").value);
-
-    const tx = Number(document.getElementById("targetX").value);
-    const ty = Number(document.getElementById("targetY").value);
-    const tz = Number(document.getElementById("targetZ").value);
-
-    const tntStacksInput = document.getElementById("tntStacks");
-    const tntStacks = Number(tntStacksInput.value);
-
-    const values = [cx, cy, cz, tx, ty, tz];
-
-    if (!values.every(Number.isFinite)) {
-        alert("Introduz coordenadas válidas.");
-        return;
-    }
-
-    if (!Number.isInteger(tntStacks) || tntStacks < 1 || tntStacks > 9) {
-        alert("A quantidade de TNT deve estar entre 1 e 9 stacks.");
-        tntStacksInput.focus();
-        return;
-    }
-
-    const dx = tx - cx;
-    const dy = ty - cy;
-    const dz = tz - cz;
-
-    const absX = Math.abs(dx);
-    const absZ = Math.abs(dz);
-
-    const distance = Math.hypot(absX, absZ);
-
-    if (distance === 0) {
-        alert("O destino tem de estar afastado do canhão.");
-        return;
-    }
-
-    const axisX = calculateAxis(absX);
-    const axisZ = calculateAxis(absZ);
-
-    // ========================================
-    // TEMPOS DE PREPARAÇÃO
-    // ========================================
-
-    const totalTNT = tntStacks * TNT_PER_STACK;
-
-    const tntLaunchTime = calculateTNTLaunchTime(tntStacks);
-
-    // Os dois dispensadores trabalham em paralelo.
-    const totalWindLaunchTime = Math.max(
-        axisX.launchTime,
-        axisZ.launchTime
-    );
-
-    // Alimentação adicional dos Hoppers, também em paralelo.
-    const totalLoadingTime = Math.max(
-        axisX.feedingTime,
-        axisZ.feedingTime
-    );
-
-    // A sequência prevista é: TNT primeiro, Wind Charges depois.
-    const totalWaitTime = tntLaunchTime + totalWindLaunchTime;
-
-    // ========================================
-    // TOTAIS
-    // ========================================
-
-    const chargesX = axisX.charges;
-    const chargesZ = axisZ.charges;
-
-    const stacksX = axisX.stacks;
-    const stacksZ = axisZ.stacks;
-
-    const hoppersX = axisX.hoppers;
-    const hoppersZ = axisZ.hoppers;
-
-    const totalHoppers = hoppersX + hoppersZ;
-    const totalCharges = chargesX + chargesZ;
-    const totalStacks = totalCharges / 64;
-
-    // ========================================
-    // ALCANCE
-    // ========================================
-
-    const predictedRangeX = axisX.range;
-    const predictedRangeZ = axisZ.range;
-
-    const predictedRange = Math.hypot(
-        predictedRangeX,
-        predictedRangeZ
-    );
-
-    const margin = predictedRange - distance;
-
-    // ========================================
-    // MOTION
-    // ========================================
-
-    const motionX =
-        MOTION_Z_PER_HOPPER * axisX.units * Math.sign(dx);
-
-    const motionZ =
-        MOTION_Z_PER_HOPPER * axisZ.units * Math.sign(dz);
-
-    const motionY =
-        MOTION_Y_PER_HOPPER * Math.max(axisX.units, axisZ.units);
-
-    // ========================================
-    // RESULTADOS GERAIS
-    // ========================================
-
-    document.getElementById("distance").textContent =
-        fmt(distance) + " blocos";
-
-    document.getElementById("vertical").textContent =
-        (dy > 0 ? "+" : "") + fmt(dy) + " blocos";
-
-    document.getElementById("directionX").textContent =
-        dx > 0 ? "X positivo →" :
-        dx < 0 ? "← X negativo" :
-        "Sem deslocamento em X";
-
-    document.getElementById("directionZ").textContent =
-        dz > 0 ? "Z positivo ↓" :
-        dz < 0 ? "↑ Z negativo" :
-        "Sem deslocamento em Z";
-
-    // ========================================
-    // TEMPOS DE PREPARAÇÃO
-    // ========================================
-
-    document.getElementById("tntCount").textContent =
-        totalTNT + " TNT (" + tntStacks + " stacks)";
-
-    document.getElementById("tntLaunchTime").textContent =
-        formatTime(tntLaunchTime);
-
-    document.getElementById("windLaunchTime").textContent =
-        formatTime(totalWindLaunchTime);
-
-    document.getElementById("windLoadingTime").textContent =
-        formatTime(totalLoadingTime);
-
-    document.getElementById("totalWaitTime").textContent =
-        formatTime(totalWaitTime);
-
-    document.getElementById("waitingInfo").textContent =
-        "Sequência: lançamento das " + totalTNT +
-        " TNT (" + formatTime(tntLaunchTime) +
-        ") + lançamento das Wind Charges (" +
-        formatTime(totalWindLaunchTime) +
-        "). Os dispensadores X e Z trabalham em paralelo.";
-
-    // ========================================
-    // EIXO X
-    // ========================================
-
-    document.getElementById("distanceX").textContent =
-        fmt(absX) + " blocos";
-
-    document.getElementById("chargesX").textContent =
-        fmt(chargesX);
-
-    document.getElementById("stacksX").textContent =
-        fmt(stacksX) + " stacks";
-
-    document.getElementById("hoppersX").textContent =
-        hoppersX + " Hoppers";
-
-    document.getElementById("timeX").textContent =
-        formatTime(axisX.launchTime);
-
-    document.getElementById("feedingX").textContent =
-        formatTime(axisX.feedingTime);
-
-    document.getElementById("rangeX").textContent =
-        fmt(predictedRangeX) + " blocos";
-
-    // ========================================
-    // EIXO Z
-    // ========================================
-
-    document.getElementById("distanceZ").textContent =
-        fmt(absZ) + " blocos";
-
-    document.getElementById("chargesZ").textContent =
-        fmt(chargesZ);
-
-    document.getElementById("stacksZ").textContent =
-        fmt(stacksZ) + " stacks";
-
-    document.getElementById("hoppersZ").textContent =
-        hoppersZ + " Hoppers";
-
-    document.getElementById("timeZ").textContent =
-        formatTime(axisZ.launchTime);
-
-    document.getElementById("feedingZ").textContent =
-        formatTime(axisZ.feedingTime);
-
-    document.getElementById("rangeZ").textContent =
-        fmt(predictedRangeZ) + " blocos";
-
-    // ========================================
-    // TOTAIS
-    // ========================================
-
-    document.getElementById("totalHoppers").textContent =
-        totalHoppers + " Hoppers";
-
-    document.getElementById("totalHoppersResult").textContent =
-        totalHoppers + " Hoppers";
-
-    document.getElementById("hopperInfo").textContent =
-        "X: " + hoppersX + " Hoppers | Z: " + hoppersZ + " Hoppers";
-
-    document.getElementById("totalCharges").textContent =
-        fmt(totalCharges);
-
-    document.getElementById("totalStacks").textContent =
-        fmt(totalStacks);
-
-    document.getElementById("totalTime").textContent =
-        formatTime(totalWindLaunchTime);
-
-    // ========================================
-    // MOTION
-    // ========================================
-
-    document.getElementById("motionX").textContent = fmt(motionX);
-    document.getElementById("motionY").textContent = fmt(motionY);
-    document.getElementById("motionZ").textContent = fmt(motionZ);
-
-    // ========================================
-    // ALCANCE HORIZONTAL
-    // ========================================
-
-    document.getElementById("range").textContent =
-        fmt(predictedRange) + " blocos";
-
-    document.getElementById("rangeInfo").textContent =
-        "Alcance X: " + fmt(predictedRangeX) +
-        " | Alcance Z: " + fmt(predictedRangeZ) +
-        " | Margem teórica: " + fmt(margin) + " blocos.";
-
-    // ========================================
-    // COMPARAÇÃO COM MEDIÇÕES REAIS
-    // ========================================
-
-    const measuredInfo = document.getElementById("measuredInfo");
-
-    if (absX === 0 && measuredRanges[chargesZ] !== undefined) {
-        measuredInfo.style.display = "block";
-        measuredInfo.textContent =
-            "Medição real no eixo Z: " +
-            fmt(measuredRanges[chargesZ]) +
-            " blocos com " + chargesZ + " Wind Charges.";
-    } else if (absZ === 0 && measuredRanges[chargesX] !== undefined) {
-        measuredInfo.style.display = "block";
-        measuredInfo.textContent =
-            "Medição real no eixo Z usada como referência para o eixo X: " +
-            fmt(measuredRanges[chargesX]) + " blocos.";
-    } else {
-        measuredInfo.style.display = "none";
-    }
-
-    // ========================================
-    // AVISOS
-    // ========================================
-
-    const warnings = [];
-
-    if (dx !== 0 && dz !== 0) {
-        warnings.push("O alcance diagonal combinado é uma estimativa.");
-    }
-
-    if (dy !== 0) {
-        warnings.push("A diferença de altura não está incluída na calibração.");
-    }
-
-    if (dx < 0 || dz < 0) {
-        warnings.push("O sentido negativo dos eixos ainda não foi calibrado.");
-    }
-
-    warnings.push(
-        "A calibração X/Z usa a mesma fórmula, com base nos testes realizados."
-    );
-
-    warnings.push(
-        "O modelo de Motion é aproximado e ainda precisa de calibração."
-    );
-
-    warnings.push(
-        "O tempo de lançamento usa 14 segundos por stack, com base na medição experimental da TNT. Para Wind Charges, este valor é uma estimativa."
-    );
-
-    warnings.push(
-        "O tempo de alimentação adicional considera 2,5 Wind Charges por segundo e por Hopper; é apresentado separadamente e não é somado ao tempo total."
-    );
-
-    document.getElementById("warning").textContent =
-        warnings.join(" ");
-}
-
-// ========================================
-// ATUALIZAÇÃO AUTOMÁTICA
-// ========================================
-
-document.querySelectorAll("input").forEach(input => {
-    input.addEventListener("input", calculate);
-});
-
-calculate();
 </script>
-
 </body>
 </html>
