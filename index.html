@@ -10,11 +10,9 @@
 <style>
 *{box-sizing:border-box}
 body{
-    margin:0;
-    padding:30px 15px;
+    margin:0;padding:30px 15px;
     background:radial-gradient(circle at top,#29202a,#10131c 65%);
-    color:#f4f4f4;
-    font-family:Arial,sans-serif;
+    color:#f4f4f4;font-family:Arial,sans-serif;
 }
 .container{max-width:950px;margin:auto}
 header{text-align:center;margin-bottom:30px}
@@ -22,101 +20,54 @@ header img{width:105px;max-height:105px;object-fit:contain}
 h1{color:#ff8b32;font-size:clamp(25px,5vw,39px);margin:10px 0}
 .subtitle{color:#aaa}
 .card{
-    background:#1b202b;
-    border:1px solid #343b49;
-    border-radius:15px;
-    padding:22px;
-    margin-bottom:18px;
+    background:#1b202b;border:1px solid #343b49;
+    border-radius:15px;padding:22px;margin-bottom:18px;
     box-shadow:0 8px 25px #0003;
 }
 h2{font-size:19px;color:#ff9b48;margin:0 0 17px}
-.coords{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:12px;
-}
+.coords{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 label{display:block;color:#bbb;font-size:13px;margin-bottom:7px}
 input{
-    width:100%;
-    padding:13px;
-    background:#111620;
-    border:1px solid #424b5c;
-    border-radius:8px;
-    color:white;
-    font-size:16px;
-    outline:none;
+    width:100%;padding:13px;background:#111620;
+    border:1px solid #424b5c;border-radius:8px;
+    color:white;font-size:16px;outline:none;
 }
 input:focus{border-color:#ff8b32}
 button{
-    width:100%;
-    border:0;
-    border-radius:9px;
-    padding:15px;
+    width:100%;border:0;border-radius:9px;padding:15px;
     background:linear-gradient(90deg,#ff7626,#ffae45);
-    color:#171717;
-    font-size:17px;
-    font-weight:bold;
-    cursor:pointer;
-    margin-top:18px;
+    color:#171717;font-size:17px;font-weight:bold;
+    cursor:pointer;margin-top:18px;
 }
 button:hover{filter:brightness(1.1)}
 .results{display:none}
 .big-result{
-    text-align:center;
-    padding:20px;
-    background:#29202a;
-    border:1px solid #754329;
-    border-radius:12px;
-    margin-bottom:15px;
+    text-align:center;padding:20px;background:#29202a;
+    border:1px solid #754329;border-radius:12px;margin-bottom:15px;
 }
 .big-result strong{
-    display:block;
-    font-size:clamp(32px,7vw,48px);
-    color:#ff983d;
-    margin:8px 0;
+    display:block;font-size:clamp(32px,7vw,48px);
+    color:#ff983d;margin:8px 0;
 }
 .big-result span{color:#bbb;font-size:13px}
-.stats{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:12px;
-}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .stat{
-    background:#111620;
-    border:1px solid #343b49;
-    padding:15px;
-    border-radius:10px;
+    background:#111620;border:1px solid #343b49;
+    padding:15px;border-radius:10px;
 }
 .stat span{display:block;color:#999;font-size:12px;margin-bottom:8px}
 .stat strong{font-size:21px;color:#fff;overflow-wrap:anywhere}
-.axis{
-    background:#171c26;
-    padding:16px;
-    border-radius:10px;
-    margin-top:13px;
-}
+.axis{background:#171c26;padding:16px;border-radius:10px;margin-top:13px}
 .axis h3{margin:0 0 12px;color:#ff9b48}
-.axis-grid{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:12px;
-}
-.note{
-    color:#b9b9b9;
-    font-size:13px;
-    line-height:1.6;
-    margin-top:14px;
-}
+.axis-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.note{color:#b9b9b9;font-size:13px;line-height:1.6;margin-top:14px}
 .warning{
-    border-left:3px solid #ff9b48;
-    padding:10px 13px;
-    background:#30251f;
-    color:#e7c5a6;
-    font-size:13px;
-    line-height:1.5;
-    margin-top:15px;
-    border-radius:4px;
+    border-left:3px solid #ff9b48;padding:10px 13px;
+    background:#30251f;color:#e7c5a6;font-size:13px;
+    line-height:1.5;margin-top:15px;border-radius:4px;
 }
+.good{border-left-color:#61c98b;background:#1c3028;color:#bce9ce}
+.error{border-left-color:#ff6464;background:#351f24;color:#ffcaca}
 footer{text-align:center;color:#777;font-size:12px;margin:25px 0}
 @media(max-width:550px){
     .coords{gap:7px}
@@ -125,7 +76,6 @@ footer{text-align:center;color:#777;font-size:12px;margin:25px 0}
 }
 </style>
 </head>
-
 <body>
 <div class="container">
 
@@ -147,15 +97,14 @@ footer{text-align:center;color:#777;font-size:12px;margin:25px 0}
 <div class="card">
     <h2>🎯 Coordenadas do destino</h2>
     <div class="coords">
-        <div><label>X</label><input id="tx" type="number" value="0"></div>
-        <div><label>Y</label><input id="ty" type="number" value="121"></div>
-        <div><label>Z</label><input id="tz" type="number" value="1129"></div>
+        <div><label>X</label><input id="tx" type="number" value="500"></div>
+        <div><label>Y</label><input id="ty" type="number" value="-60"></div>
+        <div><label>Z</label><input id="tz" type="number" value="500"></div>
     </div>
     <button onclick="calculate()">CALCULAR DISPARO</button>
 </div>
 
 <div class="results" id="results">
-
     <div class="big-result">
         <span>DISTÂNCIA HORIZONTAL</span>
         <strong id="distance">0</strong>
@@ -165,28 +114,16 @@ footer{text-align:center;color:#777;font-size:12px;margin:25px 0}
     <div class="card">
         <h2>📊 Resultado geral</h2>
         <div class="stats">
-            <div class="stat">
-                <span>CARGAS TOTAIS</span>
-                <strong id="total">0</strong>
-            </div>
-            <div class="stat">
-                <span>STACKS TOTAIS</span>
-                <strong id="stacks">0</strong>
-            </div>
-            <div class="stat">
-                <span>DIFERENÇA DE ALTURA</span>
-                <strong id="height">0</strong>
-            </div>
-            <div class="stat">
-                <span>DIREÇÃO</span>
-                <strong id="direction">-</strong>
-            </div>
+            <div class="stat"><span>CARGAS TOTAIS</span><strong id="total">0</strong></div>
+            <div class="stat"><span>STACKS TOTAIS</span><strong id="stacks">0</strong></div>
+            <div class="stat"><span>DIFERENÇA DE ALTURA</span><strong id="height">0</strong></div>
+            <div class="stat"><span>DIREÇÃO</span><strong id="direction">-</strong></div>
         </div>
+        <div id="angleWarning" class="warning"></div>
     </div>
 
     <div class="card">
         <h2>💣 Distribuição dos dispensadores</h2>
-
         <div class="axis">
             <h3>Dispensador X</h3>
             <div class="axis-grid">
@@ -196,7 +133,6 @@ footer{text-align:center;color:#777;font-size:12px;margin:25px 0}
                 <div class="stat"><span>TEMPO DE LANÇAMENTO</span><strong id="timeX">0</strong></div>
             </div>
         </div>
-
         <div class="axis">
             <h3>Dispensador Z</h3>
             <div class="axis-grid">
@@ -211,19 +147,11 @@ footer{text-align:center;color:#777;font-size:12px;margin:25px 0}
     <div class="card">
         <h2>⏱️ Tempo estimado</h2>
         <div class="stats">
-            <div class="stat">
-                <span>TEMPO DE LANÇAMENTO X/Z</span>
-                <strong id="launchTime">0</strong>
-            </div>
-            <div class="stat">
-                <span>TEMPO TOTAL ESTIMADO</span>
-                <strong id="totalTime">0</strong>
-            </div>
+            <div class="stat"><span>TEMPO DE LANÇAMENTO X/Z</span><strong id="launchTime">0</strong></div>
+            <div class="stat"><span>TEMPO DE ALIMENTAÇÃO</span><strong id="feedTime">0</strong></div>
+            <div class="stat"><span>TEMPO TOTAL ESTIMADO</span><strong id="totalTime">0</strong></div>
         </div>
-        <p class="note">
-            Os tempos são estimativas baseadas em 14 segundos por stack.
-            Os dois eixos trabalham em paralelo.
-        </p>
+        <p class="note">Estimativa baseada em 14 segundos por stack. Os eixos trabalham em paralelo.</p>
     </div>
 
     <div class="card">
@@ -236,72 +164,59 @@ footer{text-align:center;color:#777;font-size:12px;margin:25px 0}
             5. Confirmar que o mecanismo está pronto antes do disparo.
         </div>
         <div class="warning">
-            A fórmula foi calibrada experimentalmente com cargas iguais nos eixos X e Z.
-            Para ângulos diferentes, a divisão proporcional é uma estimativa ainda não validada.
+            A calibração só foi comprovada com quantidades iguais de cargas em X e Z.
+            A altura do destino não está incluída no cálculo de alcance.
         </div>
     </div>
 </div>
 
-<footer>
-    ORBITAL TRIZICLO · EXPERIMENTAL CALCULATOR 2.0
-</footer>
+<footer>ORBITAL TRIZICLO · EXPERIMENTAL CALCULATOR 2.0</footer>
 </div>
 
 <script>
 const RANGE_PER_CHARGE = 0.477;
 const DISPENSER_CAPACITY = 576;
 const CHARGES_PER_HOPPER = 320;
-const HOPPER_RATE = 2.5;
 const TNT_PER_STACK = 64;
 const SECONDS_PER_STACK = 14;
+const HOPPER_RATE = 2.5;
 
-function getNumber(id){
-    return Number(document.getElementById(id).value) || 0;
+function n(id){
+    return Number(document.getElementById(id).value)||0;
 }
-
-function formatNumber(value){
-    return Math.ceil(value).toLocaleString("pt-PT");
+function fmt(v){
+    return Math.ceil(v).toLocaleString("pt-PT");
 }
-
-function formatTime(seconds){
-    if(!Number.isFinite(seconds)) return "—";
-    const mins = Math.floor(seconds/60);
-    const secs = Math.ceil(seconds%60);
-    if(mins === 0) return secs + " s";
-    return mins + " min " + secs + " s";
+function timeFmt(seconds){
+    if(seconds<=0)return "0 s";
+    const mins=Math.floor(seconds/60);
+    const secs=Math.ceil(seconds%60);
+    return mins ? mins+" min "+secs+" s" : secs+" s";
 }
-
+function hopperCount(charges){
+    if(charges<=DISPENSER_CAPACITY)return 0;
+    return Math.ceil((charges-DISPENSER_CAPACITY)/CHARGES_PER_HOPPER);
+}
 function calculate(){
-    const cx=getNumber("cx");
-    const cy=getNumber("cy");
-    const cz=getNumber("cz");
-    const tx=getNumber("tx");
-    const ty=getNumber("ty");
-    const tz=getNumber("tz");
+    const cx=n("cx"),cy=n("cy"),cz=n("cz");
+    const tx=n("tx"),ty=n("ty"),tz=n("tz");
 
     const dx=tx-cx;
     const dz=tz-cz;
     const dy=ty-cy;
 
     const distance=Math.hypot(dx,dz);
-    const totalCharges=Math.ceil(distance/RANGE_PER_CHARGE);
+    const diagonalError=distance===0 ? 0 : Math.abs(Math.abs(dx)-Math.abs(dz))/distance;
 
-    let chargesX=0;
-    let chargesZ=0;
-
-    if(distance>0){
-        chargesX=Math.ceil(totalCharges*Math.abs(dx)/distance);
-        chargesZ=totalCharges-chargesX;
-    }
+    // A calibração é válida para disparos diagonais de 45 graus.
+    // Distribuição igual: o total é sempre par.
+    const totalCharges=distance===0 ? 0 : Math.ceil(distance/RANGE_PER_CHARGE/2)*2;
+    const chargesX=totalCharges/2;
+    const chargesZ=totalCharges/2;
 
     const stacksX=chargesX/TNT_PER_STACK;
     const stacksZ=chargesZ/TNT_PER_STACK;
     const totalStacks=totalCharges/TNT_PER_STACK;
-
-    function hopperCount(charges){
-        if(charges<=DISPENSER_CAPACITY) return 0;
-        return Math.ceil((charges-DISPENSER_CAPACITY)/CHARGES_PER_HOPPER);
-    }
 
     const hoppersX=hopperCount(chargesX);
     const hoppersZ=hopperCount(chargesZ);
@@ -313,39 +228,43 @@ function calculate(){
     const feedX=hoppersX>0 ? chargesX/(hoppersX*HOPPER_RATE) : 0;
     const feedZ=hoppersZ>0 ? chargesZ/(hoppersZ*HOPPER_RATE) : 0;
     const feedTime=Math.max(feedX,feedZ);
-
     const totalTime=launchTime+feedTime;
 
-    let direction;
-    if(dx===0 && dz===0) direction="Sem movimento";
-    else{
-        const xDir=dx>0?"+X":dx<0?"-X":"";
-        const zDir=dz>0?"+Z":dz<0?"-Z":"";
-        direction=[xDir,zDir].filter(Boolean).join(" / ");
-    }
+    const direction=distance===0 ? "Sem movimento" :
+        (dx>0?"+X":dx<0?"-X":"")+
+        (dx!==0 && dz!==0?" / ":"")+
+        (dz>0?"+Z":dz<0?"-Z":"");
 
     document.getElementById("results").style.display="block";
-
     document.getElementById("distance").textContent=distance.toLocaleString("pt-PT",{maximumFractionDigits:2});
-    document.getElementById("total").textContent=formatNumber(totalCharges);
+    document.getElementById("total").textContent=fmt(totalCharges);
     document.getElementById("stacks").textContent=totalStacks.toLocaleString("pt-PT",{maximumFractionDigits:2});
     document.getElementById("height").textContent=(dy>0?"+":"")+dy+" blocos";
     document.getElementById("direction").textContent=direction;
 
-    document.getElementById("chargesX").textContent=formatNumber(chargesX);
-    document.getElementById("chargesZ").textContent=formatNumber(chargesZ);
-
+    document.getElementById("chargesX").textContent=fmt(chargesX);
+    document.getElementById("chargesZ").textContent=fmt(chargesZ);
     document.getElementById("stacksX").textContent=stacksX.toLocaleString("pt-PT",{maximumFractionDigits:2});
     document.getElementById("stacksZ").textContent=stacksZ.toLocaleString("pt-PT",{maximumFractionDigits:2});
-
     document.getElementById("hoppersX").textContent=hoppersX;
     document.getElementById("hoppersZ").textContent=hoppersZ;
+    document.getElementById("timeX").textContent=timeFmt(timeX);
+    document.getElementById("timeZ").textContent=timeFmt(timeZ);
+    document.getElementById("launchTime").textContent=timeFmt(launchTime);
+    document.getElementById("feedTime").textContent=timeFmt(feedTime);
+    document.getElementById("totalTime").textContent=timeFmt(totalTime);
 
-    document.getElementById("timeX").textContent=formatTime(timeX);
-    document.getElementById("timeZ").textContent=formatTime(timeZ);
-    document.getElementById("launchTime").textContent=formatTime(launchTime);
-    document.getElementById("totalTime").textContent=formatTime(totalTime);
-
+    const warning=document.getElementById("angleWarning");
+    if(distance===0){
+        warning.className="warning error";
+        warning.textContent="O destino coincide com a posição horizontal do canhão.";
+    }else if(diagonalError>0.01){
+        warning.className="warning error";
+        warning.textContent="ATENÇÃO: este destino não está a 45°. A calculadora mostra a distância e uma estimativa com cargas iguais, mas o alcance nesta direção ainda não foi calibrado. Não uses estes valores como garantia.";
+    }else{
+        warning.className="warning good";
+        warning.textContent="Direção diagonal de aproximadamente 45°. Esta é a configuração correspondente à calibração experimental.";
+    }
     document.getElementById("results").scrollIntoView({behavior:"smooth",block:"start"});
 }
 </script>
