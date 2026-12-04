@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Orbital Triziclo TNT Calculator 2.0</title>
+<title>Orbital Triziclo TNT Calculator 3.0</title>
 <link rel="icon" type="image/jpeg" href="TNT.jpg">
 
 <style>
@@ -82,7 +82,7 @@ footer{text-align:center;color:#777;font-size:12px;margin:25px 0}
 <header>
     <img src="TNT.jpg" alt="TNT">
     <h1>ORBITAL TRIZICLO</h1>
-    <div class="subtitle">TNT Calculator 2.0 · Powder Snow System</div>
+    <div class="subtitle">TNT Calculator 3.0 · Powder Snow System</div>
 </header>
 
 <div class="card">
@@ -164,17 +164,18 @@ footer{text-align:center;color:#777;font-size:12px;margin:25px 0}
             5. Confirmar que o mecanismo está pronto antes do disparo.
         </div>
         <div class="warning">
-            A calibração só foi comprovada com quantidades iguais de cargas em X e Z.
-            A altura do destino não está incluída no cálculo de alcance.
+            As cargas X e Z são calculadas independentemente pela calibração experimental de aproximadamente 0,6745 blocos por carga em cada eixo.
+            A altura do destino não está incluída no cálculo de alcance. A precisão para quantidades ainda não testadas é estimada.
         </div>
     </div>
 </div>
 
-<footer>ORBITAL TRIZICLO · EXPERIMENTAL CALCULATOR 2.0</footer>
+<footer>ORBITAL TRIZICLO · EXPERIMENTAL CALCULATOR 3.0</footer>
 </div>
 
 <script>
-const RANGE_PER_CHARGE = 0.477;
+const RANGE_PER_CHARGE_X = 0.6745;
+const RANGE_PER_CHARGE_Z = 0.6745;
 const DISPENSER_CAPACITY = 576;
 const CHARGES_PER_HOPPER = 320;
 const TNT_PER_STACK = 64;
@@ -206,13 +207,12 @@ function calculate(){
     const dy=ty-cy;
 
     const distance=Math.hypot(dx,dz);
-    const diagonalError=distance===0 ? 0 : Math.abs(Math.abs(dx)-Math.abs(dz))/distance;
 
-    // A calibração é válida para disparos diagonais de 45 graus.
-    // Distribuição igual: o total é sempre par.
-    const totalCharges=distance===0 ? 0 : Math.ceil(distance/RANGE_PER_CHARGE/2)*2;
-    const chargesX=totalCharges/2;
-    const chargesZ=totalCharges/2;
+    // Cada eixo é calculado de forma independente com a calibração experimental.
+    // Arredondamos para cima para não ficar abaixo da distância pretendida.
+    const chargesX=dx===0 ? 0 : Math.ceil(Math.abs(dx)/RANGE_PER_CHARGE_X);
+    const chargesZ=dz===0 ? 0 : Math.ceil(Math.abs(dz)/RANGE_PER_CHARGE_Z);
+    const totalCharges=chargesX+chargesZ;
 
     const stacksX=chargesX/TNT_PER_STACK;
     const stacksZ=chargesZ/TNT_PER_STACK;
@@ -258,15 +258,13 @@ function calculate(){
     if(distance===0){
         warning.className="warning error";
         warning.textContent="O destino coincide com a posição horizontal do canhão.";
-    }else if(diagonalError>0.01){
-        warning.className="warning error";
-        warning.textContent="ATENÇÃO: este destino não está a 45°. A calculadora mostra a distância e uma estimativa com cargas iguais, mas o alcance nesta direção ainda não foi calibrado. Não uses estes valores como garantia.";
     }else{
         warning.className="warning good";
-        warning.textContent="Direção diagonal de aproximadamente 45°. Esta é a configuração correspondente à calibração experimental.";
+        warning.textContent="Cálculo independente por eixo: X e Z recebem apenas as cargas necessárias para o respetivo deslocamento. Calibração experimental aproximada: 0,6745 blocos por carga em cada eixo. Valores testados em configurações de 512, 1024 e 2048 cargas por eixo; outras quantidades são estimativas.";
     }
     document.getElementById("results").scrollIntoView({behavior:"smooth",block:"start"});
 }
 </script>
 </body>
 </html>
+
